@@ -2,7 +2,7 @@
 
 [Research portfolio](https://rahmatullohtoirov.github.io/) · [Interactive research note](https://rahmatullohtoirov.github.io/marks.html) · [Hugging Face](https://huggingface.co/RahmatullohToirov)
 
-My website collects experiments on Uzbek and English language technology, reliable tool use and inference. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. Both pages work offline. The charts, icons, tables and fonts are bundled.
+I study how search systems rank results, how language models reason and when AI agents make mistakes. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. Both pages work offline. The charts, icons, tables and fonts are bundled.
 
 [![Rahmatulloh Toirov. A trefoil knot built from Uzbek Latin and Cyrillic letters.](docs/assets/preview.png)](https://rahmatullohtoirov.github.io/)
 

@@ -948,7 +948,8 @@ thead {
     height: 69px;
   }
   .brand img {
-    width: 42px;
+    width: 41px;
+    height: 41px;
   }
   nav {
     gap: 19px;

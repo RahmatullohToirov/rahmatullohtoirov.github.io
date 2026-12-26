@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-39 -38 76 76" fill="none" stroke="#ff4815" stroke-width="8.5">
+  <defs>
+    <path id="loop" d="M-12.31 -14.45 C-12.14 -19.81 -10.45 -24.51 -7.85 -27.55 C-5.24 -30.59 -1.76 -31.96 1.57 -31.36 C4.90 -30.76 8.04 -28.21 10.02 -24.24 C12.00 -20.26 12.80 -14.90 12.04 -9.26 C11.28 -3.62 8.96 2.26 5.48 7.20"/>
+  </defs>
+  <use xlink:href="#loop" transform="rotate(-12)" stroke="#ff4815"/>
+  <use xlink:href="#loop" transform="rotate(108)"/>
+  <use xlink:href="#loop" transform="rotate(228)"/>
+</svg>
