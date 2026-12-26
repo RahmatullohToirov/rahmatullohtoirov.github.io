@@ -1,0 +1,395 @@
+.brief-head,
+.guide,
+.evidence,
+.byline,
+.finding h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brief-head,
+.guide {
+  justify-content: space-between;
+}
+.brief-head {
+  padding: 62px 0 36px;
+  align-items: end;
+}
+.brief-head .label {
+  margin-bottom: 16px;
+}
+.brief-head h1 {
+  font-size: clamp(54px, 6vw, 80px);
+}
+.intro-text {
+  max-width: 53ch;
+  font-size: 21px;
+  line-height: 1.42;
+  margin-top: 20px;
+}
+.byline {
+  font-size: 17px;
+  font-weight: 640;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.byline img,
+.online,
+.print-credit {
+  display: none;
+}
+.tools {
+  flex-shrink: 0;
+}
+.guide {
+  color: var(--soft);
+  font-size: 15px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.guide a {
+  font-weight: 550;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.finding {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 48px 0;
+  scroll-margin-top: 12px;
+}
+.finding h2 {
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  gap: 12px;
+}
+.finding h2 a:not(:hover) {
+  text-decoration: none;
+}
+.number {
+  color: var(--link);
+}
+.finding h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  margin: 16px 0;
+  line-height: 1.09;
+}
+.scope,
+.finding details p {
+  color: var(--soft);
+  font-size: 16px;
+  margin-top: 7px;
+}
+.finding details {
+  margin-top: 15px;
+}
+.finding summary {
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+.finding summary:hover,
+.evidence a:first-child {
+  color: var(--link);
+}
+.evidence {
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 580;
+  gap: 10px 20px;
+  margin-top: 18px;
+}
+.evidence a {
+  text-decoration-color: var(--line);
+}
+.evidence a:hover {
+  text-decoration-color: currentColor;
+}
+.finding figure {
+  padding: 32px;
+  background: var(--layer);
+  border-radius: 15px;
+}
+.finding figcaption {
+  font: 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--soft);
+  margin-bottom: 21px;
+}
+.metric-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 115px 1fr 37px;
+  gap: 11px;
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: 12px;
+}
+.metric-row b {
+  text-align: right;
+  font: 14px var(--mono);
+}
+.track {
+  display: block;
+  height: 13px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 0;
+}
+.accent i {
+  background: var(--accent);
+}
+#search .metric-row:nth-of-type(3) {
+  margin-top: 27px;
+}
+.measure {
+  display: block;
+  font-weight: 640;
+  margin-top: 20px;
+  font-size: 15px;
+}
+#agents .metric-row {
+  grid-template-columns: 75px 1fr 66px;
+}
+#reproduce {
+  border-top: 1px solid var(--line);
+  padding: 45px 0;
+}
+#reproduce h2 {
+  font-size: 35px;
+}
+#reproduce p {
+  max-width: 70ch;
+  margin-top: 15px;
+}
+#reproduce pre {
+  font: 14px var(--mono);
+  padding: 15px 18px;
+  background: var(--layer);
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+@media screen and (max-width: 990px) {
+  .finding {
+    gap: 4%;
+  }
+  .finding figure {
+    padding: 20px;
+  }
+  .metric-row {
+    font-size: 14px;
+    grid-template-columns: 103px 1fr 31px;
+    gap: 6px;
+  }
+}
+@media screen and (max-width: 850px) {
+  .finding {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 33px 0;
+  }
+  .findings {
+    max-width: 610px;
+  }
+  .brief-head,
+  .guide {
+    align-items: start;
+    flex-direction: column;
+  }
+  .brief-head {
+    padding: 36px 0 30px;
+    gap: 22px;
+  }
+  .brief-head h1 {
+    font-size: clamp(44px, 10vw, 64px);
+  }
+  .byline {
+    margin-bottom: 20px;
+  }
+  .intro-text {
+    font-size: 18px;
+    margin-top: 14px;
+  }
+  .finding figcaption,
+  .brief-head .label {
+    font-size: 11px;
+  }
+  .evidence {
+    gap: 8px 13px;
+    font-size: 14px;
+  }
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #141413;
+    --quiet: #4e4e49;
+    --soft: #41413d;
+    --line: #e5e4df;
+    --link: #af320e;
+    --accent: #f24916;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body {
+    font-size: 10pt;
+    line-height: 1.3;
+    padding: 26pt 34pt 0;
+    letter-spacing: -0.012em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: none;
+  }
+  header,
+  .skip,
+  .intro-text,
+  .primary,
+  .guide,
+  .finding h3,
+  details,
+  #reproduce,
+  .prev {
+    display: none;
+  }
+  .brief-head {
+    padding: 0 0 13pt;
+    align-items: end;
+    gap: 6pt;
+    position: relative;
+  }
+  .brief-head .label {
+    position: absolute;
+    right: 0;
+    top: 2pt;
+    font-size: 7.4pt;
+  }
+  .byline {
+    display: flex;
+    font-size: 12pt;
+    gap: 6pt;
+    margin-bottom: 9pt;
+  }
+  .byline img {
+    display: block;
+    width: 23pt;
+    height: 23pt;
+  }
+  .brief-head h1 {
+    font-size: 30pt;
+    letter-spacing: -0.06em;
+    margin-left: -1.3pt;
+  }
+  .online {
+    display: block;
+    font-size: 9pt;
+    color: var(--link);
+    font-weight: 550;
+  }
+  .finding {
+    grid-template-columns: 56% 39%;
+    gap: 5%;
+    padding: 0;
+    height: 113pt;
+    break-inside: avoid;
+  }
+  .finding h2 {
+    font: 660 13.3pt/1.15 var(--display);
+    text-transform: none;
+    letter-spacing: -0.04em;
+    gap: 6pt;
+    margin-bottom: 4pt;
+  }
+  .number {
+    font: 9pt var(--mono);
+    letter-spacing: 0;
+  }
+  .scope {
+    font-size: 9pt;
+    margin-top: 2pt;
+  }
+  .finding .evidence {
+    margin-top: 5pt;
+    gap: 11pt;
+  }
+  .evidence,
+  .linkset a,
+  footer {
+    font-size: 8.5pt;
+  }
+  .evidence a,
+  .online,
+  .linkset a {
+    color: var(--link);
+    text-decoration: none;
+    padding: 0;
+  }
+  .finding figure {
+    padding: 0;
+    background: transparent;
+  }
+  .finding figcaption {
+    font-size: 7.3pt;
+    color: var(--soft);
+    margin-bottom: 6pt;
+  }
+  .metric-row {
+    font-size: 8.8pt;
+    grid-template-columns: 68pt 1fr 20pt;
+    margin-top: 4pt;
+    gap: 5pt;
+  }
+  .metric-row b {
+    font-size: 8.5pt;
+  }
+  .track {
+    height: 6.7pt;
+  }
+  #search .metric-row:nth-of-type(3) {
+    margin-top: 9pt;
+  }
+  .measure {
+    font-size: 8pt;
+    margin-top: 4pt;
+  }
+  #agents .metric-row {
+    grid-template-columns: 39pt 1fr 39pt;
+    margin-top: 2pt;
+  }
+  #agents figcaption {
+    display: none;
+  }
+  footer {
+    padding: 10pt 0 0;
+    gap: 6pt;
+  }
+  .print-credit {
+    display: block;
+    color: var(--soft);
+  }
+  footer .linkset {
+    gap: 12pt;
+  }
+}

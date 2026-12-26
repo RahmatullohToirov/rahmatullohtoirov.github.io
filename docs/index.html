@@ -207,6 +207,10 @@
       <section id="work" class="section">
         <div class="row sectionhead">
           <h2>Selected research<sup aria-hidden="true">06</sup></h2>
+          <div class="brief-links">
+            <a href="findings.html">View findings →</a>
+            <a href="rahmatulloh-toirov-research.pdf" download>One-page PDF ↓</a>
+          </div>
           <div class="views" role="group" aria-label="Project layout" hidden>
             <button aria-label="Grid view" title="Grid view" aria-pressed="true" data-view="grid">
               <svg
@@ -250,15 +254,20 @@
               <img src="assets/search.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>01</span> / Search</div>
+              <div class="project-meta">
+                <div class="label"><span>01</span> / Search</div>
+                <a href="findings.html#search" aria-label="Evidence for scholarship retrieval"
+                  >Evidence →</a
+                >
+              </div>
               <h3>
                 <a href="https://huggingface.co/spaces/RahmatullohToirov/scholarship-atlas"
                   >Scholarship retrieval</a
                 >
               </h3>
               <p>
-                Search 72 scholarship programs in English, Uzbek Latin and Uzbek Cyrillic. See how a
-                change in script affects the results.
+                For the same 96 Uzbek questions, E5 led on English summaries and trigram matching
+                led on Uzbek summaries. Search all 72 programs.
               </p>
               <div class="linkset">
                 <a href="https://huggingface.co/spaces/RahmatullohToirov/scholarship-atlas"
@@ -284,15 +293,20 @@
               <img src="assets/reasoning.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>02</span> / Reasoning</div>
+              <div class="project-meta">
+                <div class="label"><span>02</span> / Reasoning</div>
+                <a href="findings.html#reasoning" aria-label="Evidence for small language models"
+                  >Evidence →</a
+                >
+              </div>
               <h3>
                 <a href="https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/"
                   >Small language models</a
                 >
               </h3>
               <p>
-                When a model writes “A. True”, does A mean true? Inspect 7,344 replies and see what
-                happens when the options move.
+                Explore 7,344 replies. In a follow-up test, two models wrote “A. True” 87 times when
+                A meant “Not enough information”.
               </p>
               <div class="linkset">
                 <a href="https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/"
@@ -310,23 +324,26 @@
           <article class="project">
             <a
               class="cover"
-              href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind"
+              href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html"
               tabindex="-1"
               aria-hidden="true"
             >
               <img src="assets/agents.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>03</span> / AI agents</div>
+              <div class="project-meta">
+                <div class="label"><span>03</span> / AI agents</div>
+                <a href="findings.html#agents" aria-label="Evidence for Gatecheck">Evidence →</a>
+              </div>
               <h3>
                 <a
-                  href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind"
+                  href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html"
                   >Gatecheck</a
                 >
               </h3>
               <p>
-                A timeout and a successful retry can leave one booking or two. Replay the same log
-                and test which failures a detector can spot.
+                In a telecom simulation, a workflow helped an agent succeed on 22 more attempts. It
+                solved 11 fewer tasks on all four tries.
               </p>
               <div class="linkset">
                 <a
@@ -352,15 +369,18 @@
               <img src="assets/speech.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>04</span> / Speech</div>
+              <div class="project-meta">
+                <div class="label"><span>04</span> / Speech</div>
+                <a href="findings.html#speech" aria-label="Evidence for SpeechScope">Evidence →</a>
+              </div>
               <h3>
                 <a href="https://rahmatullohtoirov.github.io/speechscope-asr-benchmark/#uz/1870"
                   >SpeechScope</a
                 >
               </h3>
               <p>
-                Listen to the recordings and compare transcripts. Why can a model make fewer
-                character errors but more word errors?
+                On 101 of 345 recordings, giving Whisper the language reduced character errors but
+                increased word errors. Listen to one of them.
               </p>
               <div class="linkset">
                 <a href="https://rahmatullohtoirov.github.io/speechscope-asr-benchmark/#uz/1870"
@@ -386,15 +406,20 @@
               <img src="assets/inference.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>05</span> / Inference</div>
+              <div class="project-meta">
+                <div class="label"><span>05</span> / Inference</div>
+                <a href="findings.html#inference" aria-label="Evidence for Prefix Lab"
+                  >Evidence →</a
+                >
+              </div>
               <h3>
                 <a href="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html"
                   >Prefix Lab</a
                 >
               </h3>
               <p>
-                Can reusing a prompt change a model’s answer? Compare Qwen2.5 across three CPU
-                architectures and two quantization levels.
+                Building a prompt cache in one call beat two calls in 91 of 96 sessions on Apple M5
+                and only 17 on Linux Arm64.
               </p>
               <div class="linkset">
                 <a href="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html"
@@ -419,15 +444,18 @@
               <img src="assets/feedback.svg" alt="" width="540" height="320"
             /></a>
             <div class="project-copy">
-              <div class="label"><span>06</span> / Human feedback</div>
+              <div class="project-meta">
+                <div class="label"><span>06</span> / Human feedback</div>
+                <a href="findings.html#feedback" aria-label="Evidence for Inkrelay">Evidence →</a>
+              </div>
               <h3>
                 <a href="https://rahmatullohtoirov.github.io/inkrelay-human-in-the-loop/digits.html"
                   >Inkrelay</a
                 >
               </h3>
               <p>
-                Choose which handwritten digits to review and watch how a single correction changes
-                the model’s later predictions.
+                With eight simulated reviews per group, a fixed queue gained 167 correct readings.
+                Updating it after every answer gained 165.
               </p>
               <div class="linkset">
                 <a href="https://rahmatullohtoirov.github.io/inkrelay-human-in-the-loop/digits.html"

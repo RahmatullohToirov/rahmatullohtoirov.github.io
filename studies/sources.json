@@ -1,0 +1,44 @@
+{
+  "search": {
+    "repo": "uzbek-english-scholarship-retrieval",
+    "commit": "ef7a91f3eedd0219be37e3e33e236b7099d7fded",
+    "file": "results/per-query.tsv",
+    "report": "results/summary.md",
+    "sha256": "c6e69adddf084f4248204131f617591c0e5b662f1b25c80c939a0ca31add0825"
+  },
+  "reasoning": {
+    "repo": "uzbek-english-slm-eval",
+    "commit": "ef8b04fbb1fdfac73a4328082e996ff6ddf5bea3",
+    "file": "experiments/replication/decisions.tsv",
+    "report": "experiments/replication/summary.md",
+    "sha256": "eb8668b782cd0de7b8e2bf3c3f9a14c1095d1b66ed6576972a25df89ff97ceff"
+  },
+  "agents": {
+    "repo": "gatecheck-agent-reliability",
+    "commit": "65765e92a0a6dedd35325c2b336e48268252e024",
+    "file": "reports/reliability/tasks.tsv",
+    "report": "reports/reliability/README.md",
+    "sha256": "afac5da44f5e147dfce9594f843a7066ab8eb47abf97806a160f60e5de0a8b85"
+  },
+  "speech": {
+    "repo": "speechscope-asr-benchmark",
+    "commit": "0bb29f70767862577eebba95592aaed65771cc51",
+    "file": "results/clips.tsv",
+    "report": "REPRODUCE.md",
+    "sha256": "30dda4c54b19002a94f8e844258181b82198a958ab043a8c85ca9a1b3bffc48b"
+  },
+  "inference": {
+    "repo": "qwen-prefix-benchmark",
+    "commit": "a8c969ea8719f49bef63aee3f88d060a3ab0b592",
+    "file": "results/platform-sessions.tsv",
+    "report": "REPLICATION.md",
+    "sha256": "55cd4f92adc262f9cc850b796f5801ed629ffeb0fb3e5de1fce170a0f20dada1"
+  },
+  "feedback": {
+    "repo": "inkrelay-human-in-the-loop",
+    "commit": "2a9a82b8355d04c048db45a971a8b2eb344b8ee4",
+    "file": "results/digits/by-writer.tsv",
+    "report": "DIGITS.md",
+    "sha256": "fd1e0d383a4c0742c846fe6a5421954ca9dc349b770b87275d5a1265bfb81d5b"
+  }
+}

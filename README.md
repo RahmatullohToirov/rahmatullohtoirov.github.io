@@ -2,9 +2,24 @@
 
 [Research portfolio](https://rahmatullohtoirov.github.io/) · [Interactive research note](https://rahmatullohtoirov.github.io/marks.html) · [Hugging Face](https://huggingface.co/RahmatullohToirov)
 
-I study how search systems rank results, how language models reason and when AI agents make mistakes. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. Both pages work offline. The charts, icons, tables and fonts are bundled.
+I study how search systems rank results, how language models reason and when AI agents make mistakes. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. All three pages work offline. The charts, icons, tables and fonts are bundled.
 
 [![Rahmatulloh Toirov. A trefoil knot built from Uzbek Latin and Cyrillic letters.](docs/assets/preview.png)](https://rahmatullohtoirov.github.io/)
+
+## Selected findings
+
+[Read the six comparisons](https://rahmatullohtoirov.github.io/findings.html) · [Download the one-page PDF](docs/rahmatulloh-toirov-research.pdf)
+
+Each comparison links to an experiment, a report and a table at a fixed Git revision. The [verification script](studies/findings.py) fetches the six tables in [the source manifest](studies/sources.json), verifies their digests and recomputes the chart values. This checks the reported counts. Repeating model inference or collecting new timings requires the original project environments.
+
+Run these commands with Python 3.11 or later and curl. For the browser and PDF steps, install Playwright 1.50.0 and its Chromium browser.
+
+```sh
+python -S studies/findings.py
+python studies/browser.py
+```
+
+Pass `--workspace PATH` to the first command to use local checkouts at the listed revisions. To edit the findings, change [the template](studies/findings.template.html), run the first command with `--write`, then run `python studies/print_brief.py` to print the same page as a PDF.
 
 ## How the lettering works
 

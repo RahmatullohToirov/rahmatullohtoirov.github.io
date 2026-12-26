@@ -1,4 +1,4 @@
-"""Check both pages, including motion preferences, layout, navigation and scoring."""
+"""Check all three pages, including motion preferences, layout, navigation and scoring."""
 
 import argparse
 from base64 import b64decode
@@ -13,7 +13,7 @@ def validate_page(page):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.evaluate("Array.from(document.images).every(img=>img.naturalWidth>0)")
-    assert page.locator("#contact .linkset a").count() == 3
+    assert page.locator("footer .linkset a").count() == 3
     for link in page.locator("a[href^='#']").all():
         assert page.locator(link.get_attribute("href")).count() == 1
 
@@ -46,6 +46,50 @@ def motion(page):
     button.click()
     assert canvas.evaluate(stationary)
     assert button.get_attribute("aria-label") == "Play rotation"
+
+
+def check_findings(page, width):
+    at = page.locator
+    links = at(".project-meta a").evaluate_all("links=>links.map(a=>a.hash)")
+    assert len(set(links)) == len(links) == 6
+    assert (
+        at(".brief-links a[download]").get_attribute("href")
+        == "rahmatulloh-toirov-research.pdf"
+    )
+    at(".project-meta a").nth(2).click()
+    at("#agents").wait_for()
+    validate_page(page)
+    assert page.url.endswith("findings.html#agents")
+    assert at(".finding").count() == 6
+    for link in links:
+        assert at(f"{link} .evidence a").count() == 3
+    # A missing multiplication by 100 makes all bars effectively invisible.
+    # Compare rendered widths to the displayed counts at each viewport.
+    maxima = (
+        [96] * 4 + [288] * 3 + [456, 456, 114, 114] + [297] * 3 + [96] * 3 + [247] * 3
+    )
+    marks = at(".metric-row").evaluate_all("""rows=>rows.map(r=>[
+        parseInt(r.querySelector('b').textContent),
+        r.querySelector('.track').getBoundingClientRect().width,
+        r.querySelector('i').getBoundingClientRect().width
+    ])""")
+    for (value, track, fill), maximum in zip(marks, maxima, strict=True):
+        assert track > 0 and abs(fill - track * value / maximum) < 0.1, (
+            value,
+            track,
+            fill,
+        )
+    at("#agents summary").click()
+    assert at("#agents details p").is_visible()
+    if width == 1380:
+        with page.expect_download() as download:
+            at(".tools a[download]").click()
+        assert (
+            download.value.path().read_bytes()
+            == (DOCS / "rahmatulloh-toirov-research.pdf").read_bytes()
+        )
+    at("footer .prev").click()
+    at(".project").first.wait_for()
 
 
 def check(browser, url, width):
@@ -82,6 +126,7 @@ def check(browser, url, width):
     at("[data-view=grid]").click()
     assert at(".project .cover:visible").count() == 6
 
+    check_findings(page, width)
     at("#all").click()
     assert at("#total").inner_text() == "601"
     at(".read").click()

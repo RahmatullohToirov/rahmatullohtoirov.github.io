@@ -1136,3 +1136,59 @@ thead {
     transform: translateY(3px);
   }
 }
+.project-meta,
+.brief-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.project-meta a,
+.brief-links a {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 580;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--link);
+}
+.project-meta a:hover,
+.brief-links a:hover {
+  text-decoration: underline;
+}
+.brief-links {
+  margin-left: auto;
+  margin-right: 22px;
+  gap: 21px;
+}
+.brief-links a {
+  font-size: 15px;
+}
+.brief-links a + a {
+  color: var(--ink);
+}
+@media (max-width: 1030px) {
+  .compact .project-meta {
+    width: 100%;
+  }
+}
+@media (max-width: 960px) {
+  #work .sectionhead {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .brief-links {
+    margin: 0;
+    order: 3;
+    width: 100%;
+    justify-content: start;
+  }
+}
+@media (max-width: 400px) {
+  #work .sectionhead {
+    gap: 9px 0;
+  }
+  .brief-links a {
+    font-size: 14px;
+  }
+}

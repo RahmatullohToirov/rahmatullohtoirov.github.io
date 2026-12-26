@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Selected findings | Rahmatulloh Toirov</title>
+    <meta
+      name="description"
+      content="Six machine learning experiments with measured results, limitations and the data behind each comparison."
+    />
+    <link rel="canonical" href="https://rahmatullohtoirov.github.io/findings.html" />
+    <meta property="og:title" content="Selected findings | Rahmatulloh Toirov" />
+    <meta
+      property="og:description"
+      content="Six studies of search, model evaluation, speech and AI agent reliability."
+    />
+    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/preview.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="assets/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/main.css" />
+
+    <link rel="stylesheet" href="assets/findings.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="index.html#main" class="brand" aria-label="Rahmatulloh Toirov home"
+          ><img alt="" src="assets/mark.svg" width="49" height="49"
+        /></a>
+        <nav aria-label="Main">
+          <a href="index.html#work">Research</a><a href="index.html#notes">Notes</a
+          ><a href="index.html#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme" aria-label="Switch theme" hidden>
+          <svg
+            width="20"
+            height="20"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              class="moon"
+              d="M20.8 14.15A9.05 9.05 0 0 1 9.85 3.2a9.05 9.05 0 1 0 10.95 10.95Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap findings">
+      <div class="brief-head">
+        <div>
+          <div class="byline">
+            <img src="assets/mark.svg" width="46" height="46" alt="" /><span
+              >Rahmatulloh Toirov</span
+            >
+          </div>
+          <p class="label">Machine learning research &nbsp; / &nbsp; December 2026</p>
+          <h1>Selected findings<span>.</span></h1>
+          <p class="intro-text">
+            Can an agent win more often and still be less reliable? I built benchmarks and
+            reanalyzed published experiments to see which conclusions depend on how we measure
+            success.
+          </p>
+        </div>
+        <div class="tools">
+          <a class="primary" download href="rahmatulloh-toirov-research.pdf"
+            >One-page PDF <span aria-hidden="true">↓</span></a
+          >
+          <a class="online" href="https://rahmatullohtoirov.github.io/"
+            >rahmatullohtoirov.github.io</a
+          >
+        </div>
+      </div>
+      <div class="guide">
+        <p>Each chart uses one recorded experiment. These studies have not been peer reviewed.</p>
+        <a href="#reproduce">Check the numbers ↓</a>
+      </div>
+      <div class="findings-list">
+        <article id="search" class="finding">
+          <div class="explain">
+            <h2><span class="number">01</span> <a href="#search">Scholarship retrieval</a></h2>
+            <h3>The best search method changed with the document language.</h3>
+            <p>
+              I ran 96 Uzbek queries over 72 scholarships. On English summaries, E5 ranked a
+              relevant program first 63 times against 19 for trigram BM25. On Uzbek
+              summaries, BM25 led.
+            </p>
+            <p class="scope">The pilot relevance labels still need independent review.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                All queries were in Uzbek. A hit requires a relevant result in first place. I
+                compared E5 small with character trigram BM25 on the same intents.
+              </p>
+            </details>
+            <div class="evidence">
+              <a
+                href="https://rahmatullohtoirov.github.io/uzbek-english-scholarship-retrieval/#explore/q02/uz/en/0"
+                >Inspect one ranking ↗</a
+              >
+              <a aria-label="Scholarship retrieval study" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/ef7a91f3eedd0219be37e3e33e236b7099d7fded/results/summary.md">Study ↗</a>
+              <a aria-label="Scholarship retrieval data" href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/ef7a91f3eedd0219be37e3e33e236b7099d7fded/results/per-query.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="search-axis">
+            <figcaption id="search-axis">First-place hits out of 96</figcaption>
+            <div class="metric-row accent"><span>English / E5</span><span class="track" aria-hidden="true"><i style="width:65.625%"></i></span><b>63</b></div>
+            <div class="metric-row"><span>English / BM25</span><span class="track" aria-hidden="true"><i style="width:19.792%"></i></span><b>19</b></div>
+            <div class="metric-row accent"><span>Uzbek / E5</span><span class="track" aria-hidden="true"><i style="width:73.958%"></i></span><b>71</b></div>
+            <div class="metric-row"><span>Uzbek / BM25</span><span class="track" aria-hidden="true"><i style="width:92.708%"></i></span><b>89</b></div>
+          </figure>
+        </article>
+        <article id="reasoning" class="finding">
+          <div class="explain">
+            <h2><span class="number">02</span> <a href="#reasoning">Small language models</a></h2>
+            <h3>A letter and its explanation can disagree.</h3>
+            <p>
+              I varied the options on 48 new scenarios. When A meant insufficient evidence, Qwen Q4
+              gave 60 conflicting English answers and SmolLM2 gave 27. All said
+              “A. True”. Controls had no conflicts.
+            </p>
+            <p class="scope">A model can avoid conflicts by omitting an answer.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                I checked Qwen2.5 0.5B and SmolLM2 360M against two matched controls. The
+                denominator includes all 288 target prompts per configuration, even if the model
+                gave no usable answer.
+              </p>
+            </details>
+            <div class="evidence">
+              <a
+                href="https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f08/en/supported/smol-q8/CAB/1"
+                >Read a conflicting reply ↗</a
+              >
+              <a aria-label="Small language models study" href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/ef8b04fbb1fdfac73a4328082e996ff6ddf5bea3/experiments/replication/summary.md">Study ↗</a>
+              <a aria-label="Small language models data" href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/ef8b04fbb1fdfac73a4328082e996ff6ddf5bea3/experiments/replication/decisions.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="reasoning-axis">
+            <figcaption id="reasoning-axis">Conflicts per 288 prompts</figcaption>
+            <div class="metric-row accent"><span>Qwen Q4</span><span class="track" aria-hidden="true"><i style="width:20.833%"></i></span><b>60</b></div>
+            <div class="metric-row accent"><span>SmolLM2 Q8</span><span class="track" aria-hidden="true"><i style="width:9.375%"></i></span><b>27</b></div>
+            <div class="metric-row"><span>Qwen Q8</span><span class="track" aria-hidden="true"><i style="width:0.000%"></i></span><b>0</b></div>
+          </figure>
+        </article>
+        <article id="agents" class="finding">
+          <div class="explain">
+            <h2><span class="number">03</span> <a href="#agents">Gatecheck</a></h2>
+            <h3>More successful attempts, fewer perfect records.</h3>
+            <p>
+              I compared o4-mini runs on 114 simulated telecom tasks from τ²-bench. A workflow
+              raised successful attempts from 307 to 329, but tasks solved on all four
+              tries fell from 69 to 58.
+            </p>
+            <p class="scope">This comparison covers one agent and one setup.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                The agent worked alone without a supplied solution plan. Of the same 114 tasks, 16
+                lost a perfect record and five gained one. The per-attempt comparison counts four
+                trials per task.
+              </p>
+            </details>
+            <div class="evidence">
+              <a
+                href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html#o4-mini/solo/none/0b7fc8ca15077d94"
+                >Inspect a task that changed ↗</a
+              >
+              <a aria-label="Gatecheck study" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/README.md">Study ↗</a>
+              <a aria-label="Gatecheck data" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/tasks.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="agents-axis">
+            <figcaption id="agents-axis">Success by scoring rule</figcaption>
+            <span class="measure">Successful attempts</span>
+            <div class="metric-row"><span>Standard</span><span class="track" aria-hidden="true"><i style="width:67.325%"></i></span><b>307/456</b></div>
+            <div class="metric-row accent"><span>Workflow</span><span class="track" aria-hidden="true"><i style="width:72.149%"></i></span><b>329/456</b></div>
+            <span class="measure">Tasks solved 4 out of 4</span>
+            <div class="metric-row"><span>Standard</span><span class="track" aria-hidden="true"><i style="width:60.526%"></i></span><b>69/114</b></div>
+            <div class="metric-row accent"><span>Workflow</span><span class="track" aria-hidden="true"><i style="width:50.877%"></i></span><b>58/114</b></div>
+          </figure>
+        </article>
+        <article id="speech" class="finding">
+          <div class="explain">
+            <h2><span class="number">04</span> <a href="#speech">SpeechScope</a></h2>
+            <h3>Fewer character errors can mean more wrong words.</h3>
+            <p>
+              I transcribed 345 Uzbek clips with Whisper Small. Specifying the language reduced
+              character errors on 297 clips. Of those, 101 had more word errors.
+            </p>
+            <p class="scope">The 128-token limit cut some transcripts short.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                I compared the same Uzbek audio with automatic and supplied language settings. The
+                chart groups only the 297 clips with fewer character edits. Each clip counts once.
+              </p>
+            </details>
+            <div class="evidence">
+              <a href="https://rahmatullohtoirov.github.io/speechscope-asr-benchmark/#uz/1870"
+                >Listen to an example ↗</a
+              >
+              <a aria-label="SpeechScope study" href="https://github.com/RahmatullohToirov/speechscope-asr-benchmark/blob/0bb29f70767862577eebba95592aaed65771cc51/REPRODUCE.md">Study ↗</a>
+              <a aria-label="SpeechScope data" href="https://github.com/RahmatullohToirov/speechscope-asr-benchmark/blob/0bb29f70767862577eebba95592aaed65771cc51/results/clips.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="speech-axis">
+            <figcaption id="speech-axis">Word errors on 297 clips</figcaption>
+            <div class="metric-row"><span>Fewer</span><span class="track" aria-hidden="true"><i style="width:49.495%"></i></span><b>147</b></div>
+            <div class="metric-row"><span>Same</span><span class="track" aria-hidden="true"><i style="width:16.498%"></i></span><b>49</b></div>
+            <div class="metric-row accent"><span>More</span><span class="track" aria-hidden="true"><i style="width:34.007%"></i></span><b>101</b></div>
+          </figure>
+        </article>
+        <article id="inference" class="finding">
+          <div class="explain">
+            <h2><span class="number">05</span> <a href="#inference">Prefix Lab</a></h2>
+            <h3>A faster cache strategy on one CPU lost on another.</h3>
+            <p>
+              I timed Qwen2.5 on four questions per list. Building the cache in one initial call
+              beat splitting it across two calls in 91 of 96 sessions on Apple M5 and
+              17 of 96 on Linux Arm64.
+            </p>
+            <p class="scope">The hosts also differed in software and scheduling.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                I timed Qwen2.5 0.5B through the last selected token. Both approaches reuse the
+                shared list. I paired sessions within each host, model format, language and list
+                size.
+              </p>
+            </details>
+            <div class="evidence">
+              <a
+                href="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q8/en/28/split_first/whole/arm/1/speed"
+                >Compare the timings ↗</a
+              >
+              <a aria-label="Prefix Lab study" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/blob/a8c969ea8719f49bef63aee3f88d060a3ab0b592/REPLICATION.md">Study ↗</a>
+              <a aria-label="Prefix Lab data" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/blob/a8c969ea8719f49bef63aee3f88d060a3ab0b592/results/platform-sessions.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="inference-axis">
+            <figcaption id="inference-axis">One-call wins out of 96</figcaption>
+            <div class="metric-row accent"><span>Apple M5</span><span class="track" aria-hidden="true"><i style="width:94.792%"></i></span><b>91</b></div>
+            <div class="metric-row accent"><span>Linux x64</span><span class="track" aria-hidden="true"><i style="width:82.292%"></i></span><b>79</b></div>
+            <div class="metric-row accent"><span>Linux Arm64</span><span class="track" aria-hidden="true"><i style="width:17.708%"></i></span><b>17</b></div>
+          </figure>
+        </article>
+        <article id="feedback" class="finding">
+          <div class="explain">
+            <h2><span class="number">06</span> <a href="#feedback">Inkrelay</a></h2>
+            <h3>Updating the review queue made little difference.</h3>
+            <p>
+              The classifier misread 247 of 2,798 digits. With eight simulated reviews per group, a
+              fixed queue gained 167 correct readings and adaptive review gained
+              165.
+            </p>
+            <p class="scope">Feedback used reference labels. Other batches reversed the order.</p>
+            <details>
+              <summary>How I measured it</summary>
+              <p>
+                Across 14 groups, I subtracted newly introduced errors from corrected ones. The
+                first two policies prioritize uncertainty. The third favors unfamiliar examples.
+              </p>
+            </details>
+            <div class="evidence">
+              <a
+                href="https://rahmatullohtoirov.github.io/inkrelay-human-in-the-loop/digits.html#results"
+                >Try a review policy ↗</a
+              >
+              <a aria-label="Inkrelay study" href="https://github.com/RahmatullohToirov/inkrelay-human-in-the-loop/blob/2a9a82b8355d04c048db45a971a8b2eb344b8ee4/DIGITS.md">Study ↗</a>
+              <a aria-label="Inkrelay data" href="https://github.com/RahmatullohToirov/inkrelay-human-in-the-loop/blob/2a9a82b8355d04c048db45a971a8b2eb344b8ee4/results/digits/by-writer.tsv">Data ↗</a>
+            </div>
+          </div>
+          <figure aria-labelledby="feedback-axis">
+            <figcaption id="feedback-axis">Net gain in correct readings</figcaption>
+            <div class="metric-row accent"><span>Fixed</span><span class="track" aria-hidden="true"><i style="width:67.611%"></i></span><b>167</b></div>
+            <div class="metric-row accent"><span>Adaptive</span><span class="track" aria-hidden="true"><i style="width:66.802%"></i></span><b>165</b></div>
+            <div class="metric-row"><span>Unfamiliar first</span><span class="track" aria-hidden="true"><i style="width:52.632%"></i></span><b>130</b></div>
+          </figure>
+        </article>
+      </div>
+      <section id="reproduce">
+        <h2>Check the numbers</h2>
+        <p>
+          Each Data link opens the table at the exact revision I used. The verification script
+          checks the six file hashes, recalculates the counts and compares the result with this
+          page.
+        </p>
+        <p>
+          From a clone of
+          <a href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io"
+            >the portfolio repository</a
+          >, run the following command with Python 3.11 or later, curl and an internet connection.
+        </p>
+        <pre><code>python3 -S studies/findings.py</code></pre>
+        <div class="evidence">
+          <a
+            href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/blob/main/studies/findings.py"
+            >Verification script ↗</a
+          >
+          <a
+            href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/blob/main/studies/sources.json"
+            >Source revisions ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="prev" href="index.html#work">← All projects</a>
+      <span class="print-credit">Research notes · Not peer reviewed</span>
+      <div class="linkset">
+        <a href="https://github.com/RahmatullohToirov">GitHub</a>
+        <a href="https://huggingface.co/RahmatullohToirov">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>
