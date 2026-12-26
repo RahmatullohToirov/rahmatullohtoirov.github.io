@@ -13,38 +13,97 @@
     <meta property="og:title" content="What the top ten hide" />
     <meta
       property="og:description"
-      content="Explore my work on Uzbek and English language technology, retrieval evaluation and AI agent reliability."
+      content="Explore how changing apostrophes affects passage rank in 900 Uzbek questions."
     />
-    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/preview.png" />
+    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/study.png" />
     <meta
       property="og:image:alt"
-      content="An interactive analysis of 900 Uzbek retrieval questions by Rahmatulloh Toirov."
+      content="What the top ten hide, an interactive analysis of 900 Uzbek questions."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="assets/main.css" />
     <script src="assets/ranks.js" defer></script>
     <script src="assets/view.js" defer></script>
+    <script src="assets/site.js" defer></script>
+    <noscript
+      ><style>
+        .dots,
+        .options,
+        .cutoff,
+        .browse {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a href="./" class="brand" aria-label="Rahmatulloh Toirov home"
-          ><img alt="" src="assets/mark.svg" width="39" height="39" /><span
-            >Rahmatulloh Toirov</span
-          ></a
-        >
+        <a href="index.html#main" class="brand" aria-label="Rahmatulloh Toirov home"
+          ><img alt="" src="assets/mark.svg" width="51" height="34"
+        /></a>
         <nav aria-label="Main">
-          <a href="./#work">Research</a><a href="./#notes">Notes</a><a href="./#contact">Contact</a>
+          <a href="index.html#work">Research</a><a href="index.html#notes">Notes</a
+          ><a href="#contact">Contact</a>
         </nav>
+        <button type="button" id="theme" aria-label="Switch theme" hidden>
+          <svg
+            width="20"
+            height="20"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              class="moon"
+              d="M20.8 14.15A9.05 9.05 0 0 1 9.85 3.2a9.05 9.05 0 1 0 10.95 10.95Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              />
+            </g>
+          </svg>
+        </button>
       </div>
     </header>
     <main id="main" class="wrap note">
-      <a class="back" href="./#notes">← Research notes</a>
+      <a class="back" href="index.html#notes">← Research notes</a>
       <section class="hero">
         <div>
-          <p class="label kicker">Retrieval · 26 December 2026</p>
+          <p class="label kicker">
+            <svg
+              width="19"
+              height="19"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                stroke-width="3.6"
+                stroke-linecap="butt"
+                d="M12 0v24M0 12h24M3.5 3.5l17 17M3.5 20.5l17-17"
+              /></svg
+            >Retrieval · 26 December 2026
+          </p>
           <h1>What the<br />top ten hide<span>.</span></h1>
           <p class="lead">The right passage rose from 186th to 14th. The score stayed at zero.</p>
           <p>
@@ -59,7 +118,7 @@
             <div class="row label">
               <span id="chart-title">Uzbek apostrophes</span><span>900 questions</span>
             </div>
-            <div class="chart-title">
+            <div class="chart-title" aria-live="polite" aria-atomic="true">
               <strong id="total">292</strong
               ><span id="scope">queries changed score in the top 10</span>
             </div>
@@ -76,7 +135,7 @@
                 ><button id="all" aria-pressed="false">All ranks</button>
               </div>
             </div>
-            <figcaption id="summary" role="status">
+            <figcaption id="summary">
               Each dot is one question. The correct passage moved in 601 cases. Only 292 affected a
               top-ten score.
             </figcaption>
@@ -98,7 +157,7 @@
         </div>
       </section>
       <section class="section article">
-        <aside><p class="label">01 / Finding</p></aside>
+        <div class="part"><p class="label">01 / Finding</p></div>
         <div>
           <h2>601 questions changed rank.</h2>
           <p>
@@ -119,7 +178,7 @@
         </div>
       </section>
       <section class="section article" id="examples">
-        <aside><p class="label">02 / Evidence</p></aside>
+        <div class="part"><p class="label">02 / Evidence</p></div>
         <div>
           <h2>Inspect a question</h2>
           <p>
@@ -170,7 +229,7 @@
         </div>
       </section>
       <section class="section article">
-        <aside><p class="label">03 / Method</p></aside>
+        <div class="part"><p class="label">03 / Method</p></div>
         <div>
           <h2>One character, two encoders</h2>
           <p>
@@ -233,8 +292,8 @@
     <footer class="wrap" id="contact">
       <div>
         <p class="label">Contact</p>
-        <h2>Questions or replications?</h2>
-        <p>I welcome independent reproductions and feedback on the Uzbek and English examples.</p>
+        <h2>Get in touch</h2>
+        <p>I welcome replications and feedback on the Uzbek and English examples.</p>
       </div>
       <div class="linkset">
         <a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn ↗</a

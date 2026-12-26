@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.woff2 binary
 *.png binary
+*.webp binary
 docs/assets/ranks.js linguist-generated=true
 docs/assets/ranks.csv linguist-generated=true

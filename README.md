@@ -2,7 +2,13 @@
 
 [Research portfolio](https://rahmatullohtoirov.github.io/) · [Interactive research note](https://rahmatullohtoirov.github.io/marks.html) · [Hugging Face](https://huggingface.co/RahmatullohToirov)
 
-My website collects experiments on Uzbek and English language technology, reliable tool use and inference. Both pages run locally from `docs/index.html`. The charts, tables and fonts are bundled.
+My website collects experiments on Uzbek and English language technology, reliable tool use and inference. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. Both pages work offline. The charts, icons, tables and fonts are bundled.
+
+[![Rahmatulloh Toirov. A trefoil knot built from Uzbek Latin and Cyrillic letters.](docs/assets/preview.png)](https://rahmatullohtoirov.github.io/)
+
+## How the lettering works
+
+I drew the [trefoil](docs/assets/knot.js) by placing characters along a tube around a parametric curve. You can drag it, use the arrow keys or pause it. It stops rendering offscreen and starts still when reduced motion is enabled. The six project illustrations are original SVGs. The knot and illustrations are decorative. The interactive chart below the projects uses the actual retrieval ranks.
 
 ## What the top ten hide
 
@@ -27,7 +33,7 @@ python -S -m unittest discover -s studies
 python -S studies/ranks.py
 ```
 
-To work offline, pass `--source` with a local copy of [the records directory](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records). Add `--write` to regenerate the published CSV and chart data. The score check requires no model downloads. For the optional browser checks, install Playwright 1.50.0 and Chromium, then run `python studies/browser.py`.
+To work offline, pass `--source` with a local copy of [the records directory](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records). Add `--write` to regenerate the published CSV and chart data. The score check requires no model downloads. For the optional browser checks, install Playwright 1.50.0 and Chromium, then run `python studies/browser.py`. Use `--capture` to rebuild the no-script artwork and both social previews.
 
 ## Limits and credits
 
@@ -35,4 +41,6 @@ The 900 questions reuse passages, and the mark omissions were simulated. The sou
 
 The study builds on [Belebele](https://aclanthology.org/2024.acl-long.44/) by Bandarkar et al. (2024), [multilingual E5 small](https://huggingface.co/intfloat/multilingual-e5-small) and [paraphrase multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). This repository redistributes derived ranks only. The [source study](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls) documents the original transforms and encoder revisions.
 
-Code is available under [MIT](LICENSE). The note and derived results are © 2026 Rahmatulloh Toirov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Space Grotesk](docs/assets/space-grotesk-OFL.txt) and [IBM Plex Mono](docs/assets/ibm-plex-mono-OFL.txt) retain their respective licenses.
+Code is available under [MIT](LICENSE). The note and derived results are © 2026 Rahmatulloh Toirov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [DM Sans](docs/assets/dm-sans-OFL.txt) and [IBM Plex Mono](docs/assets/ibm-plex-mono-OFL.txt) retain their respective licenses.
+
+The GitHub, LinkedIn and Hugging Face logos come from [SVGL](https://svgl.app/). The respective brands retain their rights to the marks.
