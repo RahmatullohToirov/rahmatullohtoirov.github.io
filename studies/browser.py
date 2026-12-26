@@ -10,7 +10,14 @@ from playwright.sync_api import sync_playwright
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
+def follow(link, destination):
+    """Wait for the new document and its styles, including on fragment navigation."""
+    link.click()
+    link.page.wait_for_url("**/" + destination, wait_until="load", timeout=45000)
+
+
 def validate_page(page):
+    page.wait_for_load_state("load", timeout=45000)
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.evaluate("Array.from(document.images).every(img=>img.naturalWidth>0)")
@@ -80,10 +87,9 @@ def check_findings(page, width):
         at(".brief-links a[download]").get_attribute("href")
         == "rahmatulloh-toirov-research.pdf"
     )
-    at(".project-meta a").nth(2).click()
+    follow(at(".project-meta a").nth(2), "findings.html#agents")
     at("#agents").wait_for()
     validate_page(page)
-    assert page.url.endswith("findings.html#agents")
     assert at(".finding").count() == 6
     for link in links:
         assert at(f"{link} .evidence a:not(.adjust)").count() == 3
@@ -122,7 +128,7 @@ def check_findings(page, width):
             download.value.path().read_bytes()
             == (DOCS / "rahmatulloh-toirov-research.pdf").read_bytes()
         )
-    at("footer .prev").click()
+    follow(at("footer .prev"), "index.html#work")
     at(".project").first.wait_for()
 
 
@@ -163,7 +169,7 @@ def check(browser, url, width):
     check_findings(page, width)
     at("#all").click()
     assert at("#total").inner_text() == "601"
-    at(".read").click()
+    follow(at(".read"), "marks.html*")
     at("#question").wait_for()
     validate_page(page)
     assert at("#question").input_value() == "q325"
@@ -196,12 +202,11 @@ def static_page(browser, url):
     assert page.locator(".still").evaluate("img=>img.naturalWidth > 0")
     assert page.locator("#animate").is_hidden()
     assert page.locator(".project h3 a:visible").count() == 6
-    page.locator(".brief-links a").first.click()
+    follow(page.locator(".brief-links a").first, "findings.html")
     assert page.locator(".filters").is_hidden()
     assert page.locator(".threshold-table tbody tr").count() == 4
-    page.locator(".prev").click()
-    page.wait_for_url("**/index.html#work")
-    page.locator(".read").click()
+    follow(page.locator(".prev"), "index.html#work")
+    follow(page.locator(".read"), "marks.html")
     assert page.locator("#pairs").is_visible()
     assert page.locator(".browse").is_hidden()
     page.close()
