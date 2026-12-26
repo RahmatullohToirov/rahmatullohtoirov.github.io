@@ -393,3 +393,206 @@
     gap: 12pt;
   }
 }
+#thresholds {
+  border-top: 1px solid var(--line);
+  padding: 48px 0;
+  scroll-margin-top: 10px;
+}
+#thresholds h2 {
+  margin: 13px 0 18px;
+}
+#thresholds .why {
+  font-size: 21px;
+  line-height: 1.4;
+  max-width: 59ch;
+}
+.experiment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: 32px 0 21px;
+  align-items: start;
+}
+.filters {
+  margin: 24px 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.filters select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  margin-top: 6px;
+  height: 43px;
+  padding: 6px;
+}
+.filters fieldset {
+  padding: 0;
+  border: none;
+  grid-column: 1/-1;
+  margin: 10px 0 0;
+  min-width: 0;
+}
+.filters legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.choices span {
+  display: block;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  font: 17px/1.5 var(--mono);
+}
+.choices input:checked + span {
+  color: var(--paper);
+  background: var(--ink);
+}
+.choices input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.setup summary {
+  cursor: pointer;
+  font-weight: 580;
+  font-size: 16px;
+}
+.setup p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 8px;
+}
+.readout {
+  padding: 27px;
+  background: var(--layer);
+  border-radius: 14px;
+}
+.score-pair {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+  margin: 18px 0 12px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.score-pair strong {
+  display: block;
+  font: 600 54px/0.99 var(--display);
+  letter-spacing: -0.055em;
+}
+#after {
+  color: var(--link);
+}
+.score-pair span {
+  font-size: 28px;
+  color: var(--quiet);
+}
+#outcome {
+  font-size: 16px;
+  line-height: 1.48;
+  min-height: 3em;
+}
+.threshold-table {
+  font: 14px/1.4 var(--mono);
+  margin-top: 9px;
+}
+.threshold-table td,
+.threshold-table th {
+  font-size: 14px;
+  padding: 6px 7px;
+  text-align: right;
+  white-space: nowrap;
+}
+.threshold-table td:first-child,
+.threshold-table th:first-child {
+  text-align: left;
+}
+.threshold-table [aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.threshold-table caption {
+  font-size: 12px;
+}
+.hint {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 14px;
+  color: var(--soft);
+}
+#thresholds .scope {
+  max-width: 87ch;
+}
+@media screen and (max-width: 1050px) {
+  .experiment {
+    gap: 4%;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .readout {
+    padding: 20px;
+  }
+  .threshold-table td,
+  .threshold-table th {
+    padding: 6px 3px;
+  }
+}
+@media screen and (max-width: 850px) {
+  .experiment {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+  }
+  .filters {
+    gap: 12px;
+  }
+}
+@media screen and (max-width: 510px) {
+  #thresholds .why {
+    font-size: 18px;
+  }
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters > label:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .readout {
+    padding: 17px 12px;
+  }
+  .threshold-table td,
+  .threshold-table th {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  .score-pair strong {
+    font-size: 46px;
+  }
+}
+@media print {
+  #thresholds,
+  .guide,
+  #agents .adjust {
+    display: none;
+  }
+}

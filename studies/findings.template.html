@@ -182,7 +182,8 @@
                 href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html#o4-mini/solo/none/0b7fc8ca15077d94"
                 >Inspect a task that changed ↗</a
               >
-              <a aria-label="Gatecheck study" href="$agents_report">Study ↗</a>
+              <a class="adjust" href="#thresholds">Change the threshold ↓</a
+              ><a aria-label="Gatecheck study" href="$agents_report">Study ↗</a>
               <a aria-label="Gatecheck data" href="$agents_file">Data ↗</a>
             </div>
           </div>
@@ -284,6 +285,118 @@
           </figure>
         </article>
       </div>
+      <section id="thresholds" aria-labelledby="threshold-heading">
+        <p class="label">Gatecheck / Interactive analysis</p>
+        <h2 id="threshold-heading">What counts as reliable?</h2>
+        <p class="why">
+          Each task gets four tries. Change the minimum number of successes needed to pass. The
+          agent and its attempts stay the same.
+        </p>
+        <div class="experiment">
+          <div>
+            <p>
+              For o4-mini working alone without a plan, both policies passed
+              <strong>78 of 114 tasks</strong> at the three-success threshold. Four tasks passed
+              only with the workflow. Four others passed only without it.
+            </p>
+            <form class="filters" hidden>
+              <label
+                >Agent<select name="agent">
+                  <option>o4-mini</option>
+                  <option>GPT-4.1</option>
+                </select></label
+              >
+              <label
+                >Tool access<select name="control">
+                  <option value="solo">Solo</option>
+                  <option value="shared">Shared</option>
+                </select></label
+              >
+              <label
+                >Solution plan<select name="plan">
+                  <option value="none">None</option>
+                  <option value="oracle">Supplied</option>
+                </select></label
+              >
+              <fieldset>
+                <legend>Minimum successes in four attempts</legend>
+                <div class="choices">
+                  <label><input type="radio" name="minimum" value="1" /><span>1</span></label>
+                  <label><input type="radio" name="minimum" value="2" /><span>2</span></label>
+                  <label
+                    ><input type="radio" name="minimum" value="3" checked /><span>3</span></label
+                  >
+                  <label><input type="radio" name="minimum" value="4" /><span>4</span></label>
+                </div>
+              </fieldset>
+            </form>
+            <details class="setup">
+              <summary>What changes across settings?</summary>
+              <p>
+                In solo mode the agent operates all the tools. In shared mode a simulated customer
+                controls some tools. A supplied plan lists the intended calls for one specific task.
+                Workflow guidance describes a type of issue more generally.
+              </p>
+            </details>
+          </div>
+          <div class="readout">
+            <p class="label" id="selected-setting">o4-mini / Solo / No plan</p>
+            <div class="score-pair">
+              <div><strong id="before">78</strong>Standard</div>
+              <span aria-hidden="true">→</span>
+              <div><strong id="after">78</strong>Workflow</div>
+            </div>
+            <p role="status" aria-atomic="true" id="outcome">
+              At least 3 of 4 successes. No net change. Eight tasks switched outcomes.
+            </p>
+            <table class="threshold-table">
+              <caption>
+                Tasks passing out of 114
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Min.</th>
+                  <th scope="col">Std.</th>
+                  <th scope="col">Flow</th>
+                  <th scope="col">Gain</th>
+                  <th scope="col">Loss</th>
+                  <th scope="col">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                $initial_rows
+              </tbody>
+            </table>
+            <p class="hint">
+              Gain counts tasks that pass only under the workflow. Loss counts those that pass only
+              under the standard policy.
+            </p>
+          </div>
+        </div>
+        <p class="scope">
+          I compared all eight settings after inspecting the results. Each uses the same tasks, so
+          the comparisons overlap. Four attempts describe these runs and cannot establish long-term
+          reliability. The source is Sierra Research’s
+          <a
+            href="https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final"
+            >τ²-bench release</a
+          >
+          (<a href="assets/tau2-license.txt">MIT license</a>).
+        </p>
+        <div class="evidence">
+          <a href="assets/thresholds.csv" download>All 32 comparisons ↓</a>
+          <a href="$agents_file">Task outcomes ↗</a>
+          <a
+            href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html"
+            id="explorer"
+            >Inspect individual tasks ↗</a
+          >
+        </div>
+        <script type="application/json" id="panel">
+          $threshold_data
+        </script>
+        <script src="assets/thresholds.js" defer></script>
+      </section>
       <section id="reproduce">
         <h2>Check the numbers</h2>
         <p>

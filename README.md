@@ -21,6 +21,23 @@ python studies/browser.py
 
 Pass `--workspace PATH` to the first command to use local checkouts at the listed revisions. To edit the findings, change [the template](studies/findings.template.html), run the first command with `--write`, then run `python studies/print_brief.py` to print the same page as a PDF.
 
+### How many successful attempts are enough?
+
+[Change the threshold](https://rahmatullohtoirov.github.io/findings.html#thresholds) · [Download 32 comparisons](docs/assets/thresholds.csv)
+
+I used [Gatecheck’s task table](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/tasks.tsv) to compare policies while holding the four observed attempts per task fixed. Under each policy I counted a task as passing if it succeeded at least **k** times. The example below uses o4-mini working alone without a supplied plan.
+
+| Minimum successes | Standard | Workflow | Gained | Lost | Net |
+|---|---:|---:|---:|---:|---:|
+| 1 of 4 | 81 | 102 | 23 | 2 | +21 |
+| 2 of 4 | 79 | 91 | 12 | 0 | +12 |
+| 3 of 4 | 78 | 78 | 4 | 4 | 0 |
+| 4 of 4 | 69 | 58 | 5 | 16 | -11 |
+
+At three successes, the policies tie even though eight tasks switch sides. The four net changes add up to 22, the difference in successful attempts. This identity holds because each task with **s** successes clears exactly **s** thresholds. The script matches tasks by ID and counts both directions of change.
+
+The eight settings reuse the same 114 simulated telecom tasks. The thresholds are exploratory, and the counts describe the recorded runs. This analysis uses [Sierra Research’s τ²-bench results](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final) under their [MIT license](docs/assets/tau2-license.txt).
+
 ## How the lettering works
 
 I drew the [trefoil](docs/assets/knot.js) by placing characters along a tube around a parametric curve. You can drag it, use the arrow keys or pause it. It stops rendering offscreen and starts still when reduced motion is enabled. The six project illustrations are original SVGs. The knot and illustrations are decorative. The interactive chart below the projects uses the actual retrieval ranks.

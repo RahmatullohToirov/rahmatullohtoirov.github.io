@@ -187,7 +187,8 @@
                 href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html#o4-mini/solo/none/0b7fc8ca15077d94"
                 >Inspect a task that changed ↗</a
               >
-              <a aria-label="Gatecheck study" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/README.md">Study ↗</a>
+              <a class="adjust" href="#thresholds">Change the threshold ↓</a
+              ><a aria-label="Gatecheck study" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/README.md">Study ↗</a>
               <a aria-label="Gatecheck data" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/tasks.tsv">Data ↗</a>
             </div>
           </div>
@@ -300,6 +301,121 @@
           </figure>
         </article>
       </div>
+      <section id="thresholds" aria-labelledby="threshold-heading">
+        <p class="label">Gatecheck / Interactive analysis</p>
+        <h2 id="threshold-heading">What counts as reliable?</h2>
+        <p class="why">
+          Each task gets four tries. Change the minimum number of successes needed to pass. The
+          agent and its attempts stay the same.
+        </p>
+        <div class="experiment">
+          <div>
+            <p>
+              For o4-mini working alone without a plan, both policies passed
+              <strong>78 of 114 tasks</strong> at the three-success threshold. Four tasks passed
+              only with the workflow. Four others passed only without it.
+            </p>
+            <form class="filters" hidden>
+              <label
+                >Agent<select name="agent">
+                  <option>o4-mini</option>
+                  <option>GPT-4.1</option>
+                </select></label
+              >
+              <label
+                >Tool access<select name="control">
+                  <option value="solo">Solo</option>
+                  <option value="shared">Shared</option>
+                </select></label
+              >
+              <label
+                >Solution plan<select name="plan">
+                  <option value="none">None</option>
+                  <option value="oracle">Supplied</option>
+                </select></label
+              >
+              <fieldset>
+                <legend>Minimum successes in four attempts</legend>
+                <div class="choices">
+                  <label><input type="radio" name="minimum" value="1" /><span>1</span></label>
+                  <label><input type="radio" name="minimum" value="2" /><span>2</span></label>
+                  <label
+                    ><input type="radio" name="minimum" value="3" checked /><span>3</span></label
+                  >
+                  <label><input type="radio" name="minimum" value="4" /><span>4</span></label>
+                </div>
+              </fieldset>
+            </form>
+            <details class="setup">
+              <summary>What changes across settings?</summary>
+              <p>
+                In solo mode the agent operates all the tools. In shared mode a simulated customer
+                controls some tools. A supplied plan lists the intended calls for one specific task.
+                Workflow guidance describes a type of issue more generally.
+              </p>
+            </details>
+          </div>
+          <div class="readout">
+            <p class="label" id="selected-setting">o4-mini / Solo / No plan</p>
+            <div class="score-pair">
+              <div><strong id="before">78</strong>Standard</div>
+              <span aria-hidden="true">→</span>
+              <div><strong id="after">78</strong>Workflow</div>
+            </div>
+            <p role="status" aria-atomic="true" id="outcome">
+              At least 3 of 4 successes. No net change. Eight tasks switched outcomes.
+            </p>
+            <table class="threshold-table">
+              <caption>
+                Tasks passing out of 114
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Min.</th>
+                  <th scope="col">Std.</th>
+                  <th scope="col">Flow</th>
+                  <th scope="col">Gain</th>
+                  <th scope="col">Loss</th>
+                  <th scope="col">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1/4</th><td>81</td><td>102</td><td>23</td><td>2</td><td>+21</td></tr>
+<tr><th scope="row">2/4</th><td>79</td><td>91</td><td>12</td><td>0</td><td>+12</td></tr>
+<tr><th scope="row">3/4</th><td>78</td><td>78</td><td>4</td><td>4</td><td>0</td></tr>
+<tr><th scope="row">4/4</th><td>69</td><td>58</td><td>5</td><td>16</td><td>-11</td></tr>
+              </tbody>
+            </table>
+            <p class="hint">
+              Gain counts tasks that pass only under the workflow. Loss counts those that pass only
+              under the standard policy.
+            </p>
+          </div>
+        </div>
+        <p class="scope">
+          I compared all eight settings after inspecting the results. Each uses the same tasks, so
+          the comparisons overlap. Four attempts describe these runs and cannot establish long-term
+          reliability. The source is Sierra Research’s
+          <a
+            href="https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final"
+            >τ²-bench release</a
+          >
+          (<a href="assets/tau2-license.txt">MIT license</a>).
+        </p>
+        <div class="evidence">
+          <a href="assets/thresholds.csv" download>All 32 comparisons ↓</a>
+          <a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/65765e92a0a6dedd35325c2b336e48268252e024/reports/reliability/tasks.tsv">Task outcomes ↗</a>
+          <a
+            href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html"
+            id="explorer"
+            >Inspect individual tasks ↗</a
+          >
+        </div>
+        <script type="application/json" id="panel">
+          [{"agent":"o4-mini","control":"solo","plan":"none","minimum":1,"standard":81,"workflow":102,"gained":23,"lost":2,"both":79,"neither":10},{"agent":"o4-mini","control":"solo","plan":"none","minimum":2,"standard":79,"workflow":91,"gained":12,"lost":0,"both":79,"neither":23},{"agent":"o4-mini","control":"solo","plan":"none","minimum":3,"standard":78,"workflow":78,"gained":4,"lost":4,"both":74,"neither":32},{"agent":"o4-mini","control":"solo","plan":"none","minimum":4,"standard":69,"workflow":58,"gained":5,"lost":16,"both":53,"neither":40},{"agent":"o4-mini","control":"solo","plan":"oracle","minimum":1,"standard":114,"workflow":113,"gained":0,"lost":1,"both":113,"neither":0},{"agent":"o4-mini","control":"solo","plan":"oracle","minimum":2,"standard":114,"workflow":109,"gained":0,"lost":5,"both":109,"neither":0},{"agent":"o4-mini","control":"solo","plan":"oracle","minimum":3,"standard":114,"workflow":103,"gained":0,"lost":11,"both":103,"neither":0},{"agent":"o4-mini","control":"solo","plan":"oracle","minimum":4,"standard":109,"workflow":87,"gained":2,"lost":24,"both":85,"neither":3},{"agent":"o4-mini","control":"shared","plan":"none","minimum":1,"standard":68,"workflow":89,"gained":26,"lost":5,"both":63,"neither":20},{"agent":"o4-mini","control":"shared","plan":"none","minimum":2,"standard":53,"workflow":73,"gained":24,"lost":4,"both":49,"neither":37},{"agent":"o4-mini","control":"shared","plan":"none","minimum":3,"standard":41,"workflow":64,"gained":23,"lost":0,"both":41,"neither":50},{"agent":"o4-mini","control":"shared","plan":"none","minimum":4,"standard":30,"workflow":45,"gained":17,"lost":2,"both":28,"neither":67},{"agent":"o4-mini","control":"shared","plan":"oracle","minimum":1,"standard":114,"workflow":113,"gained":0,"lost":1,"both":113,"neither":0},{"agent":"o4-mini","control":"shared","plan":"oracle","minimum":2,"standard":114,"workflow":107,"gained":0,"lost":7,"both":107,"neither":0},{"agent":"o4-mini","control":"shared","plan":"oracle","minimum":3,"standard":110,"workflow":100,"gained":0,"lost":10,"both":100,"neither":4},{"agent":"o4-mini","control":"shared","plan":"oracle","minimum":4,"standard":101,"workflow":81,"gained":3,"lost":23,"both":78,"neither":10},{"agent":"GPT-4.1","control":"solo","plan":"none","minimum":1,"standard":84,"workflow":94,"gained":20,"lost":10,"both":74,"neither":10},{"agent":"GPT-4.1","control":"solo","plan":"none","minimum":2,"standard":63,"workflow":85,"gained":30,"lost":8,"both":55,"neither":21},{"agent":"GPT-4.1","control":"solo","plan":"none","minimum":3,"standard":51,"workflow":73,"gained":32,"lost":10,"both":41,"neither":31},{"agent":"GPT-4.1","control":"solo","plan":"none","minimum":4,"standard":37,"workflow":60,"gained":32,"lost":9,"both":28,"neither":45},{"agent":"GPT-4.1","control":"solo","plan":"oracle","minimum":1,"standard":104,"workflow":103,"gained":8,"lost":9,"both":95,"neither":2},{"agent":"GPT-4.1","control":"solo","plan":"oracle","minimum":2,"standard":87,"workflow":95,"gained":17,"lost":9,"both":78,"neither":10},{"agent":"GPT-4.1","control":"solo","plan":"oracle","minimum":3,"standard":73,"workflow":79,"gained":17,"lost":11,"both":62,"neither":24},{"agent":"GPT-4.1","control":"solo","plan":"oracle","minimum":4,"standard":65,"workflow":64,"gained":18,"lost":19,"both":46,"neither":31},{"agent":"GPT-4.1","control":"shared","plan":"none","minimum":1,"standard":57,"workflow":83,"gained":30,"lost":4,"both":53,"neither":27},{"agent":"GPT-4.1","control":"shared","plan":"none","minimum":2,"standard":43,"workflow":63,"gained":22,"lost":2,"both":41,"neither":49},{"agent":"GPT-4.1","control":"shared","plan":"none","minimum":3,"standard":34,"workflow":51,"gained":19,"lost":2,"both":32,"neither":61},{"agent":"GPT-4.1","control":"shared","plan":"none","minimum":4,"standard":22,"workflow":39,"gained":21,"lost":4,"both":18,"neither":71},{"agent":"GPT-4.1","control":"shared","plan":"oracle","minimum":1,"standard":98,"workflow":81,"gained":3,"lost":20,"both":78,"neither":13},{"agent":"GPT-4.1","control":"shared","plan":"oracle","minimum":2,"standard":87,"workflow":70,"gained":2,"lost":19,"both":68,"neither":25},{"agent":"GPT-4.1","control":"shared","plan":"oracle","minimum":3,"standard":80,"workflow":62,"gained":5,"lost":23,"both":57,"neither":29},{"agent":"GPT-4.1","control":"shared","plan":"oracle","minimum":4,"standard":67,"workflow":45,"gained":6,"lost":28,"both":39,"neither":41}]
+        </script>
+        <script src="assets/thresholds.js" defer></script>
+      </section>
       <section id="reproduce">
         <h2>Check the numbers</h2>
         <p>

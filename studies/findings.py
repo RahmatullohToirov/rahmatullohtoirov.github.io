@@ -8,6 +8,7 @@ import json
 import subprocess
 from collections import Counter
 from html import escape
+from itertools import product
 from pathlib import Path
 from string import Template
 
@@ -64,6 +65,71 @@ def reasoning(rows):
         assert all(json.loads(r["response_json"]) == "A. True" for r in conflicts)
         counts.append(len(conflicts))
     return counts
+
+
+def policy_panel(rows):
+    """Pair tasks, then compare all success thresholds with four trials held fixed."""
+    by_policy = {}
+    for r in rows:
+        key = (r["agent"], r["control"], r["plan"], r["policy"])
+        sample = by_policy.setdefault(key, {})
+        trials = [int(r[f"trial_{i}"]) for i in range(4)]
+        if not set(trials) <= {0, 1} or sum(trials) != int(r["passed"]):
+            raise ValueError("Invalid task score")
+        if r["task"] in sample:
+            raise ValueError("Repeated task in policy")
+        sample[r["task"]] = sum(trials)
+
+    panel = []
+    if len(by_policy) != 16:
+        raise ValueError("Expected 16 conditions")
+    expected = next(iter(by_policy.values())).keys()
+    for agent, control, plan in product(
+        ("o4-mini", "GPT-4.1"), ("solo", "shared"), ("none", "oracle")
+    ):
+        std, flow = (
+            by_policy[agent, control, plan, p] for p in ("standard", "workflow")
+        )
+        if len(std) != 114 or not expected == std.keys() == flow.keys():
+            raise ValueError("The 114 task IDs must agree across all conditions")
+        for k in range(1, 5):
+            a = {t for t, n in std.items() if n >= k}
+            b = {t for t, n in flow.items() if n >= k}
+            panel.append(
+                dict(
+                    agent=agent,
+                    control=control,
+                    plan=plan,
+                    minimum=k,
+                    standard=len(a),
+                    workflow=len(b),
+                    gained=len(b - a),
+                    lost=len(a - b),
+                    both=len(a & b),
+                    neither=len(expected - (a | b)),
+                )
+            )
+    return panel
+
+
+def export_counts(panel):
+    text = io.StringIO()
+    writer = csv.DictWriter(text, fieldnames=list(panel[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(panel)
+    return text.getvalue()
+
+
+def table_body(panel):
+    lines = []
+    for row in panel[:4]:
+        values = [row[field] for field in ("standard", "workflow", "gained", "lost")]
+        delta = row["workflow"] - row["standard"]
+        cells = "".join(
+            f"<td>{v}</td>" for v in values + [f"{delta:+d}" if delta else "0"]
+        )
+        lines.append(f'<tr><th scope="row">{row["minimum"]}/4</th>{cells}</tr>')
+    return "\n".join(lines)
 
 
 def agents(rows):
@@ -187,7 +253,15 @@ def render(workspace):
     fields = {}
     for name, (compute, labels) in CHARTS.items():
         source = SOURCES[name]
-        values = compute(load(source, workspace))
+        rows = load(source, workspace)
+        if name == "agents":
+            panel = policy_panel(rows)
+            fields["initial_rows"] = table_body(panel)
+            # Only the aggregate counts and fixed labels enter the HTML.
+            fields["threshold_data"] = json.dumps(panel, separators=(",", ":")).replace(
+                "<", r"\u003c"
+            )
+        values = compute(rows)
         print(name, *values, flush=True)
         for i, n in enumerate(values):
             fields[f"{name}_{i}"] = str(n)
@@ -195,7 +269,11 @@ def render(workspace):
         base = f"https://github.com/{OWNER}/{source['repo']}/blob/{source['commit']}/"
         for key in ["report", "file"]:
             fields[f"{name}_{key}"] = base + source[key]
-    return Template((HERE / "findings.template.html").read_text()).substitute(fields)
+    template = Template((HERE / "findings.template.html").read_text())
+    return {
+        PAGE: template.substitute(fields),
+        PAGE.parent / "assets" / "thresholds.csv": export_counts(panel),
+    }
 
 
 if __name__ == "__main__":
@@ -207,8 +285,10 @@ if __name__ == "__main__":
     )
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    output = render(args.workspace)
-    if args.write:
-        PAGE.write_text(output)
-    elif output != PAGE.read_text():
-        raise SystemExit("The findings page differs from the pinned tables or template")
+    for target, output in render(args.workspace).items():
+        if args.write:
+            target.write_text(output)
+        elif output != target.read_text():
+            raise SystemExit(
+                f"{target.name} differs from the pinned tables or template"
+            )

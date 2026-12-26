@@ -1,6 +1,7 @@
 """Check all three pages, including motion preferences, layout, navigation and scoring."""
 
 import argparse
+import csv
 from base64 import b64decode
 from pathlib import Path
 
@@ -48,6 +49,29 @@ def motion(page):
     assert button.get_attribute("aria-label") == "Play rotation"
 
 
+def check_thresholds(page):
+    with (DOCS / "assets/thresholds.csv").open() as handle:
+        panel = list(csv.DictReader(handle))
+    assert len(panel) == 32
+    at = page.locator
+    current = None
+    for row in panel:
+        group = tuple(row[field] for field in ("agent", "control", "plan"))
+        if group != current:
+            for field, value in zip(("agent", "control", "plan"), group):
+                at(f"select[name={field}]").select_option(value)
+            current = group
+        minimum = row["minimum"]
+        at(f'.choices input[value="{minimum}"] + span').click()
+        assert at("#before").inner_text() == row["standard"]
+        assert at("#after").inner_text() == row["workflow"]
+        assert at("#explorer").evaluate("a=>a.hash") == "#" + "/".join(group)
+        cells = at(".threshold-table [aria-current=true] td").all_inner_texts()
+        assert cells[:4] == [row[k] for k in ("standard", "workflow", "gained", "lost")]
+        assert int(cells[-1]) == int(row["gained"]) - int(row["lost"])
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_findings(page, width):
     at = page.locator
     links = at(".project-meta a").evaluate_all("links=>links.map(a=>a.hash)")
@@ -62,7 +86,7 @@ def check_findings(page, width):
     assert page.url.endswith("findings.html#agents")
     assert at(".finding").count() == 6
     for link in links:
-        assert at(f"{link} .evidence a").count() == 3
+        assert at(f"{link} .evidence a:not(.adjust)").count() == 3
     # A missing multiplication by 100 makes all bars effectively invisible.
     # Compare rendered widths to the displayed counts at each viewport.
     maxima = (
@@ -81,6 +105,16 @@ def check_findings(page, width):
         )
     at("#agents summary").click()
     assert at("#agents details p").is_visible()
+    at("#agents .adjust").click()
+    assert at(".choices label").evaluate_all(
+        "labels=>new Set(labels.map(l=>l.getBoundingClientRect().y)).size===1"
+    )
+    assert page.url.endswith("#thresholds")
+    assert at("#before").inner_text() == at("#after").inner_text() == "78"
+    at('input[value="3"]').press("ArrowRight")
+    assert at("#after").inner_text() == "58"
+    if width in (1380, 320):
+        check_thresholds(page)
     if width == 1380:
         with page.expect_download() as download:
             at(".tools a[download]").click()
@@ -153,13 +187,20 @@ def check(browser, url, width):
 
 def static_page(browser, url):
     page = browser.new_page(
-        java_script_enabled=False, viewport={"width": 390, "height": 815}
+        java_script_enabled=False,
+        reduced_motion="reduce",
+        viewport={"width": 390, "height": 815},
     )
     page.goto(url, timeout=45000)
     assert page.locator(".still").is_visible()
     assert page.locator(".still").evaluate("img=>img.naturalWidth > 0")
     assert page.locator("#animate").is_hidden()
     assert page.locator(".project h3 a:visible").count() == 6
+    page.locator(".brief-links a").first.click()
+    assert page.locator(".filters").is_hidden()
+    assert page.locator(".threshold-table tbody tr").count() == 4
+    page.locator(".prev").click()
+    page.wait_for_url("**/index.html#work")
     page.locator(".read").click()
     assert page.locator("#pairs").is_visible()
     assert page.locator(".browse").is_hidden()
