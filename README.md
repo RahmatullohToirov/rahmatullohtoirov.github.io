@@ -1,0 +1,38 @@
+# Rahmatulloh Toirov
+
+[Research portfolio](https://rahmatullohtoirov.github.io/) · [Interactive research note](https://rahmatullohtoirov.github.io/marks.html) · [Hugging Face](https://huggingface.co/RahmatullohToirov)
+
+My website collects experiments on Uzbek and English language technology, reliable tool use and inference. Both pages run locally from `docs/index.html`. The charts, tables and fonts are bundled.
+
+## What the top ten hide
+
+For 900 Northern Uzbek questions, I changed the apostrophe character while holding every predicted position fixed. The source passage moved in at least one of two encoders for 601 questions. The top-ten score changed for 292. Another 309 had movement only below the cutoff.
+
+This is an exploratory reanalysis of [my existing encoder study](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls). It uses the unprefixed 128-token int8 runs of multilingual E5 small and paraphrase multilingual MiniLM. The study's 512-token E5 configuration with prefixes addresses a different question.
+
+| Result in either encoder | Questions |
+| --- | ---: |
+| At least one nDCG@10 score changed | 292 |
+| Rank changed, both scores stayed fixed | 309 |
+| Both source ranks stayed fixed | 299 |
+
+The [rank table](docs/assets/ranks.csv) has one row per question. `source` identifies one of 488 passages. The four numeric columns give one-based positions. The `straight` and `modifier` suffixes denote two spellings with identical mark positions. Lower ranks are better. Each question is counted once. A visible change takes precedence over a change below the cutoff.
+
+## Reproduce the analysis
+
+From a clone, run these commands with Python 3.11 or later and curl. The script checks SHA-256 digests of four archived tables before use. It compares both complete runs, then replaces the 20 affected questions with the whitespace controls and recomputes all three counts.
+
+```sh
+python -S -m unittest discover -s studies
+python -S studies/ranks.py
+```
+
+To work offline, pass `--source` with a local copy of [the records directory](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records). Add `--write` to regenerate the published CSV and chart data. The score check requires no model downloads. For the optional browser checks, install Playwright 1.50.0 and Chromium, then run `python studies/browser.py`.
+
+## Limits and credits
+
+The 900 questions reuse passages, and the mark omissions were simulated. The source passage is a proxy for relevance. A rank change can be too small or too far down the list to affect a reader. The interactive cutoffs illustrate sensitivity. They were chosen after seeing the results.
+
+The study builds on [Belebele](https://aclanthology.org/2024.acl-long.44/) by Bandarkar et al. (2024), [multilingual E5 small](https://huggingface.co/intfloat/multilingual-e5-small) and [paraphrase multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). This repository redistributes derived ranks only. The [source study](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls) documents the original transforms and encoder revisions.
+
+Code is available under [MIT](LICENSE). The note and derived results are © 2026 Rahmatulloh Toirov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Space Grotesk](docs/assets/space-grotesk-OFL.txt) and [IBM Plex Mono](docs/assets/ibm-plex-mono-OFL.txt) retain their respective licenses.

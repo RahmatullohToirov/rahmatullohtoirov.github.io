@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What the top ten hide · Rahmatulloh Toirov</title>
+    <meta
+      name="description"
+      content="A paired analysis of 900 Uzbek retrieval questions. Explore how apostrophe choice and the evaluation cutoff interact."
+    />
+    <link rel="canonical" href="https://rahmatullohtoirov.github.io/marks.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What the top ten hide" />
+    <meta
+      property="og:description"
+      content="Explore my work on Uzbek and English language technology, retrieval evaluation and AI agent reliability."
+    />
+    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="An interactive analysis of 900 Uzbek retrieval questions by Rahmatulloh Toirov."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/main.css" />
+    <script src="assets/ranks.js" defer></script>
+    <script src="assets/view.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand" aria-label="Rahmatulloh Toirov home"
+          ><img alt="" src="assets/mark.svg" width="39" height="39" /><span
+            >Rahmatulloh Toirov</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="./#work">Research</a><a href="./#notes">Notes</a><a href="./#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap note">
+      <a class="back" href="./#notes">← Research notes</a>
+      <section class="hero">
+        <div>
+          <p class="label kicker">Retrieval · 26 December 2026</p>
+          <h1>What the<br />top ten hide<span>.</span></h1>
+          <p class="lead">The right passage rose from 186th to 14th. The score stayed at zero.</p>
+          <p>
+            In one Uzbek question, replacing straight apostrophes with modifier letters changed
+            MiniLM’s ranking. Both positions were outside the top ten, where nDCG@10 gives no
+            credit. I wanted to know how often the cutoff hid a change.
+          </p>
+          <p class="muted">Rahmatulloh Toirov · Exploratory analysis</p>
+        </div>
+        <div>
+          <figure class="chart" aria-labelledby="chart-title">
+            <div class="row label">
+              <span id="chart-title">Uzbek apostrophes</span><span>900 questions</span>
+            </div>
+            <div class="chart-title">
+              <strong id="total">292</strong
+              ><span id="scope">queries changed score in the top 10</span>
+            </div>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="key">
+              <span><i></i><b id="visible">292</b> in top <span id="kkey">10</span></span
+              ><span id="below"><i></i><b id="hiddenCount">309</b> below</span
+              ><span><i></i><b id="same">299</b> unchanged</span>
+            </div>
+            <div class="row options">
+              <span>Show changes</span>
+              <div role="group" aria-label="Which changes to highlight">
+                <button aria-pressed="true" id="top">Top <span id="ktoggle">10</span></button
+                ><button id="all" aria-pressed="false">All ranks</button>
+              </div>
+            </div>
+            <figcaption id="summary" role="status">
+              Each dot is one question. The correct passage moved in 601 cases. Only 292 affected a
+              top-ten score.
+            </figcaption>
+            <noscript
+              ><p>
+                The other 309 changes fell below the cutoff.
+                <a href="assets/ranks.csv">Download all ranks</a>.
+              </p></noscript
+            >
+          </figure>
+          <div class="cutoff">
+            <label for="limit">Rank cutoff</label
+            ><input type="range" id="limit" min="1" max="488" value="10" /><output
+              for="limit"
+              id="value"
+              >10</output
+            ><button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+      </section>
+      <section class="section article">
+        <aside><p class="label">01 / Finding</p></aside>
+        <div>
+          <h2>601 questions changed rank.</h2>
+          <p>
+            I compared the same 900 Northern Uzbek questions with two kinds of apostrophes. For 292
+            questions, the score at ten changed for at least one encoder. For another
+            <strong>309</strong>, a source passage changed rank but neither encoder’s top-ten score
+            moved. For the remaining 299, both source ranks stayed the same.
+          </p>
+          <p>
+            Those 309 cases include improvements and declines. A change below the cutoff matters for
+            measuring rank sensitivity, but it may have no effect on a reader who only sees the
+            first ten results.
+          </p>
+          <p>
+            Move the cutoff above to see which changes a different metric would reveal. The
+            individual ranks stay fixed.
+          </p>
+        </div>
+      </section>
+      <section class="section article" id="examples">
+        <aside><p class="label">02 / Evidence</p></aside>
+        <div>
+          <h2>Inspect a question</h2>
+          <p>
+            The table shows the rank of the source passage. A smaller number means a better
+            position. The opening example, q325, was chosen after scoring.
+          </p>
+          <div class="browse">
+            <label for="question">Question ID</label
+            ><select id="question" aria-label="Question ID"></select
+            ><button type="button" id="prev" aria-label="Previous question">←</button
+            ><button type="button" id="next" aria-label="Next question">→</button>
+          </div>
+          <table>
+            <caption id="caption">
+              q325 · Source p179
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Encoder</th>
+                <th scope="col">Straight</th>
+                <th scope="col">Modifier</th>
+                <th scope="col">Rank gain</th>
+              </tr>
+            </thead>
+            <tbody id="pairs">
+              <tr>
+                <th scope="row">E5</th>
+                <td>1</td>
+                <td>1</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">MiniLM</th>
+                <td>186</td>
+                <td>14</td>
+                <td>+172</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="interpret" role="status"></p>
+          <div class="linkset">
+            <a href="assets/ranks.csv" download>All 900 pairs ↓</a
+            ><a
+              href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records"
+              >Source tables ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="section article">
+        <aside><p class="label">03 / Method</p></aside>
+        <div>
+          <h2>One character, two encoders</h2>
+          <p>
+            I used my
+            <a href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer"
+              >Uzbek Apostrophe Restorer</a
+            >
+            to predict the positions of missing marks, then compared the same positions rendered as
+            straight apostrophes (U+0027) or modifier letters (U+02BB and U+02BC). For example,
+            <span lang="uz">o'qish</span> becomes <span lang="uz">oʻqish</span>. Only the question
+            changed. The 488 passages stayed fixed.
+          </p>
+          <p>
+            Both encoders used int8 weights, a limit of 128 tokens and no prefixes. These settings
+            make the input comparison easier to interpret. E5 normally uses retrieval prefixes. The
+            average nDCG@10 change with modifier letters was <strong>+0.0186 for E5</strong> and
+            <strong>−0.0345 for MiniLM</strong>. Results depend on the encoder and configuration.
+          </p>
+          <p>
+            Each question has one reference passage. At cutoff <em>k</em>, its score is 1/log₂(1 +
+            rank) within the cutoff and zero outside it. I count each question once across the two
+            encoders. If one change is inside the cutoff and another is outside, the question counts
+            as visible.
+          </p>
+          <h3>What remains uncertain</h3>
+          <p>
+            This is a follow-up using
+            <a
+              href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls"
+              >earlier measurements</a
+            >. I checked the 20 questions affected by trimming whitespace. The totals at ten stayed
+            the same. The questions share source passages, so these counts do not represent 900
+            independent samples. The marks were removed artificially, and the original reading
+            passage is a proxy for relevance.
+          </p>
+          <p>
+            A stronger test would use naturally typed queries, consented data collection and
+            independent relevance judgments. I would fix the cutoff and the comparison before
+            examining those results.
+          </p>
+          <div class="linkset">
+            <a
+              href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/blob/main/studies/ranks.py"
+              >Replay code ↗</a
+            ><a
+              href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/resolve/main/studies/belebele/controls/uzbek-encoder-controls.pdf"
+              >Encoder study ↗</a
+            >
+          </div>
+          <p class="credit">
+            Results adapted from my encoder study using
+            <a href="https://aclanthology.org/2024.acl-long.44/">Belebele</a> by Bandarkar et al.
+            (2024). Report and derived ranks © 2026 Rahmatulloh Toirov,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. No question
+            or passage text is redistributed.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap" id="contact">
+      <div>
+        <p class="label">Contact</p>
+        <h2>Questions or replications?</h2>
+        <p>I welcome independent reproductions and feedback on the Uzbek and English examples.</p>
+      </div>
+      <div class="linkset">
+        <a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn ↗</a
+        ><a href="https://github.com/RahmatullohToirov">GitHub ↗</a
+        ><a href="https://huggingface.co/RahmatullohToirov">Hugging Face ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

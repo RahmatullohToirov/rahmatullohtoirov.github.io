@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rahmatulloh Toirov · Machine learning research</title>
+    <meta
+      name="description"
+      content="I study multilingual retrieval, small language models and the reliability of AI agents. Read my research notes, inspect the data and run the experiments."
+    />
+    <link rel="canonical" href="https://rahmatullohtoirov.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rahmatulloh Toirov · Machine learning research" />
+    <meta
+      property="og:description"
+      content="Explore my work on Uzbek and English language technology, retrieval evaluation and AI agent reliability."
+    />
+    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="An interactive analysis of 900 Uzbek retrieval questions by Rahmatulloh Toirov."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/main.css" />
+    <script src="assets/ranks.js" defer></script>
+    <script src="assets/view.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand" aria-label="Rahmatulloh Toirov home"
+          ><img alt="" src="assets/mark.svg" width="39" height="39" /><span
+            >Rahmatulloh Toirov</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="#work">Research</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <section class="hero">
+        <div class="intro">
+          <p class="label kicker">Machine learning research</p>
+          <h1>Rahmatulloh<br />Toirov<span>.</span></h1>
+          <p class="lead">
+            I study how AI systems respond to small changes in language and incomplete information.
+          </p>
+          <p class="muted">
+            I’m a software engineering student at the American University of Technology. I build
+            benchmarks in Uzbek and English and study how reliably AI agents use tools.
+          </p>
+          <div class="linkset">
+            <a href="https://github.com/RahmatullohToirov">GitHub ↗</a
+            ><a href="https://huggingface.co/RahmatullohToirov">Hugging Face ↗</a
+            ><a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="feature">
+          <figure class="chart" aria-labelledby="chart-title">
+            <div class="row label">
+              <span id="chart-title">Uzbek apostrophes</span><span>900 questions</span>
+            </div>
+            <div class="chart-title">
+              <strong id="total">292</strong
+              ><span id="scope">queries changed score in the top 10</span>
+            </div>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="key">
+              <span><i></i><b id="visible">292</b> in top <span id="kkey">10</span></span
+              ><span id="below"><i></i><b id="hiddenCount">309</b> below</span
+              ><span><i></i><b id="same">299</b> unchanged</span>
+            </div>
+            <div class="row options">
+              <span>Show changes</span>
+              <div role="group" aria-label="Which changes to highlight">
+                <button aria-pressed="true" id="top">Top <span id="ktoggle">10</span></button
+                ><button id="all" aria-pressed="false">All ranks</button>
+              </div>
+            </div>
+            <figcaption id="summary" role="status">
+              Each dot is one question. The correct passage moved in 601 cases. Only 292 affected a
+              top-ten score.
+            </figcaption>
+            <noscript
+              ><p>
+                The other 309 changes fell below the cutoff.
+                <a href="assets/ranks.csv">Download all ranks</a>.
+              </p></noscript
+            >
+          </figure>
+          <a class="read" href="marks.html"
+            ><span>What the top ten hide</span><span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+      <section id="work" class="section">
+        <div class="row sectionhead">
+          <h2>Selected research</h2>
+          <span class="label">Code &amp; experiments</span>
+        </div>
+        <div class="studies">
+          <article class="project">
+            <div class="label"><span>01</span> Search</div>
+            <h3>Uzbek–English scholarship retrieval</h3>
+            <p>
+              Compare word matching, character trigrams and multilingual embeddings on the same 72
+              programs. Change the script or the wording of one requirement.
+            </p>
+            <div class="linkset">
+              <a href="https://huggingface.co/spaces/RahmatullohToirov/scholarship-atlas"
+                >Scholarship Atlas ↗</a
+              ><a
+                href="https://huggingface.co/datasets/RahmatullohToirov/uzbek-english-scholarship-retrieval"
+                >Dataset ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval"
+                aria-label="Uzbek–English scholarship retrieval on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="label"><span>02</span> Reasoning</div>
+            <h3>Small language model evaluation</h3>
+            <p>
+              What happens when a model writes “A. True” but A means “Not enough information”?
+              Inspect the answer and its alternatives across 7,344 replies.
+            </p>
+            <div class="linkset">
+              <a href="https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/"
+                >Response atlas ↗</a
+              ><a href="https://huggingface.co/spaces/RahmatullohToirov/speaking-order"
+                >Try a puzzle ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval"
+                aria-label="Small language model evaluation on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="label"><span>03</span> AI agents</div>
+            <h3>Gatecheck</h3>
+            <p>
+              A booking times out, then a retry succeeds. The same log can hide one reservation or
+              two. Replay both outcomes and compare failure detectors.
+            </p>
+            <div class="linkset">
+              <a
+                href="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind"
+                >Simulate a retry ↗</a
+              ><a href="https://huggingface.co/RahmatullohToirov/gatecheck-booking-risk"
+                >Risk model ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability"
+                aria-label="Gatecheck on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="label"><span>04</span> Speech</div>
+            <h3>SpeechScope</h3>
+            <p>
+              Listen to the same prompt in Uzbek and English. On 101 of 345 Uzbek recordings,
+              specifying the language reduced character errors but increased word errors.
+            </p>
+            <div class="linkset">
+              <a href="https://rahmatullohtoirov.github.io/speechscope-asr-benchmark/#uz/1870"
+                >Listen ↗</a
+              ><a
+                href="https://rahmatullohtoirov.github.io/speechscope-asr-benchmark/#results/all/128"
+                >Results ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/speechscope-asr-benchmark"
+                aria-label="SpeechScope on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="label"><span>05</span> Inference</div>
+            <h3>Prefix Lab</h3>
+            <p>
+              Can an inference shortcut change the answer? Compare prompt caching on three CPU
+              architectures with two quantizations of Qwen2.5.
+            </p>
+            <div class="linkset">
+              <a href="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html"
+                >Compare CPUs ↗</a
+              ><a href="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html"
+                >Inspect outputs ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark"
+                aria-label="Prefix Lab on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div class="label"><span>06</span> Human feedback</div>
+            <h3>Inkrelay</h3>
+            <p>
+              Choose which handwritten digits to review. Follow how one correction changes later
+              predictions and compare fixed and adaptive queues.
+            </p>
+            <div class="linkset">
+              <a href="https://rahmatullohtoirov.github.io/inkrelay-human-in-the-loop/digits.html"
+                >Review digits ↗</a
+              ><a
+                href="https://rahmatullohtoirov.github.io/inkrelay-human-in-the-loop/transfer.html"
+                >Transfer study ↗</a
+              ><a
+                href="https://github.com/RahmatullohToirov/inkrelay-human-in-the-loop"
+                aria-label="Inkrelay on GitHub"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="notes" class="section">
+        <div class="row sectionhead">
+          <h2>Research notes</h2>
+          <span class="label">Working reports</span>
+        </div>
+        <p class="muted">These are my own analyses. They haven’t been peer reviewed.</p>
+        <div class="papers">
+          <a href="marks.html"
+            ><span>What the top ten hide</span><small>Interactive note →</small></a
+          >
+          <a
+            href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/resolve/main/studies/belebele/uzbek-query-marks.pdf"
+            ><span>How apostrophe choice changes Uzbek passage retrieval</span
+            ><small>PDF · 4 pages ↗</small></a
+          >
+          <a
+            href="https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/resolve/main/studies/belebele/controls/uzbek-encoder-controls.pdf"
+            ><span>Uzbek apostrophe choice across encoders</span><small>PDF · 2 pages ↗</small></a
+          >
+          <a
+            href="https://huggingface.co/spaces/RahmatullohToirov/the-missing-majority/resolve/main/note.pdf"
+            ><span>The Missing Majority</span><small>PDF · Missing data ↗</small></a
+          >
+          <a
+            href="https://huggingface.co/spaces/RahmatullohToirov/planet-or-noise/resolve/main/note.pdf"
+            ><span>Planet or Noise?</span><small>PDF · Kepler signals ↗</small></a
+          >
+        </div>
+      </section>
+      <section class="section shelf">
+        <h2>Hugging Face collections</h2>
+        <div class="linkset">
+          <a
+            href="https://huggingface.co/collections/RahmatullohToirov/uzbekenglish-language-evaluation-6b2fe98f036a54bfc0e69b0e"
+            >Language evaluation ↗</a
+          ><a
+            href="https://huggingface.co/collections/RahmatullohToirov/ai-agent-reliability-6b2fe9a6d933f0dccb1cc5a8"
+            >Agent reliability ↗</a
+          ><a
+            href="https://huggingface.co/collections/RahmatullohToirov/applied-machine-learning-experiments-6b2fe9a92edbba711456028d"
+            >Applied machine learning ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap" id="contact">
+      <div>
+        <p class="label">Contact</p>
+        <h2>Questions or replications?</h2>
+        <p>I welcome independent reproductions and feedback on the Uzbek and English examples.</p>
+      </div>
+      <div class="linkset">
+        <a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn ↗</a
+        ><a href="https://github.com/RahmatullohToirov">GitHub ↗</a
+        ><a href="https://huggingface.co/RahmatullohToirov">Hugging Face ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
