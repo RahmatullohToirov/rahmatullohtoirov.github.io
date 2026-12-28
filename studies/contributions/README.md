@@ -2,7 +2,26 @@
 
 Each check uses the exact revisions I tested. The links below show the proposals and review history. The separate [causal language modeling experiment](../loss) covers Course PR #1420.
 
-Run from the repository root with Python 3.11 and curl, or select **Run workflow** in [Check the portfolio](https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/actions/workflows/checks.yml). The scripts download public inputs into `.work/contributions` and verify their SHA-256 digests before running the selected source code. Review those files before use. No account, model weights or audio downloads are required.
+Run from the repository root with Python 3.11. The TorchMetrics check uses a local checkout. For JiWER, FLEURS and the Course, use curl or select **Run workflow** in [Check the portfolio](https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/actions/workflows/checks.yml). Those scripts download public inputs into `.work/contributions` and verify their SHA-256 digests. No account, model weights or audio downloads are required.
+
+## TorchMetrics reciprocal rank
+
+[Review on PR #3808](https://github.com/Lightning-AI/torchmetrics/pull/3808#discussion_r5074853672) · [Comparison on 1,152 rankings](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/e831b4b6267379e9fc3be70b3c0ac30b0d3ac858/experiments/torchmetrics.md) · [Timing and correctness check](tied_rank.py)
+
+When documents tie, the first relevant result can fall at several ranks. Only the first score group containing a relevant document can contribute to reciprocal rank. My suggestion keeps the probability that every draw so far missed, updating it once per candidate. This makes the calculation linear in the size of a single large tie.
+
+```sh
+work=$(mktemp -d)
+python3.11 -m venv "$work/venv"
+py="$work/venv/bin/python"
+"$py" -m pip install torch==2.8.0 numpy==2.3.5 lightning-utilities==0.15.3 packaging==26.4
+git clone --no-checkout --depth 1 https://github.com/Lightning-AI/torchmetrics.git "$work/tm"
+git -C "$work/tm" fetch --depth 1 origin 4ceac84edd3cdcea7bcd28011807b45607c2f042
+git -C "$work/tm" checkout --detach FETCH_HEAD
+PYTHONPATH="$work/tm/src" "$py" studies/contributions/tied_rank.py
+```
+
+The script checks the two source file digests and enumerates all positions of relevant items in one or two groups with up to eight documents. Both implementations matched all **2,928** cases. It then times the full CPU function with one relevant document, equal positive scores and no cutoff. With 4,096 documents I measured **229 ms** for the proposed PR and **0.28 ms** with my suggestion on macOS arm64 (one thread, median of seven calls after one warmup). This stress test isolates a large tie. Short cutoffs such as RR@10 skip almost all those ranks, and timings depend on hardware.
 
 ## JiWER word boundaries
 

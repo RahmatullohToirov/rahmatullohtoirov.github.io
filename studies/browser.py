@@ -202,9 +202,11 @@ def check(browser, url, width):
     validate_page(page)
     assert at(".project").count() == 6
     assert at(".project .cover img").count() == 6
-    assert at("#contributions li").count() == 3
+    assert at("#contributions li").count() == 4
     evidence = at("#contributions a").evaluate_all("links=>links.map(a=>a.href)")
-    assert len(set(evidence)) == 5
+    assert len(set(evidence)) == 7
+    assert any(url.endswith("/pull/3808#discussion_r5074853672") for url in evidence)
+    assert any(url.endswith("/experiments/torchmetrics.md") for url in evidence)
     assert any(url.endswith("/pull/141#discussion_r5074533591") for url in evidence)
     assert all(url.startswith("https://") for url in evidence)
     assert at("#contributions li").evaluate_all(

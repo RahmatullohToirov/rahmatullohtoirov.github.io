@@ -14,9 +14,9 @@ With two CPU processes, the course example counted three sequences twice. The va
 
 ## Open-source contributions
 
-[Read the proposals and code review](https://rahmatullohtoirov.github.io/#contributions) · [Run the checks](studies/contributions)
+[Read the proposals and code reviews](https://rahmatullohtoirov.github.io/#contributions) · [Run the checks](studies/contributions)
 
-I tested masked-token loss in the Hugging Face Course, negative sampling in Google FLEURS and a word-boundary fix in JiWER. The checks use pinned public sources, small CPU models and speech metadata. They run locally or through a manual [portfolio workflow](.github/workflows/checks.yml).
+For [TorchMetrics](studies/contributions#torchmetrics-reciprocal-rank), I checked how ties affect ranking metrics and tested a faster reciprocal rank calculation. The local experiment uses a pinned checkout. The [portfolio workflow](.github/workflows/checks.yml) also supports manual runs for the Hugging Face Course, Google FLEURS and JiWER checks.
 
 ## Selected findings
 
