@@ -506,6 +506,11 @@
           </div>
           <ul>
             <li>
+              <strong>TorchEval</strong>
+              <p>I traced a weighted AUROC failure to sample weights left on the GPU. With my proposed fix, <a href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/tree/main/studies/contributions#torcheval-weighted-auroc">all 480 scores</a> matched scikit-learn and a direct count of positive-negative pairs.</p>
+              <a href="https://github.com/meta-pytorch/torcheval/pull/252">Proposed fix #252 ↗</a>
+            </li>
+            <li>
               <strong>TorchMetrics</strong>
               <p>I checked a proposed fix for tied scores on <a href="https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/e831b4b6267379e9fc3be70b3c0ac30b0d3ac858/experiments/torchmetrics.md">1,152 search rankings</a> and suggested a faster way to compute reciprocal rank.</p>
               <a href="https://github.com/Lightning-AI/torchmetrics/pull/3808#discussion_r5074853672">Review on #3808 ↗</a>

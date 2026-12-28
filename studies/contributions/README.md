@@ -4,6 +4,32 @@ Each check uses the exact revisions I tested. The links below show the proposals
 
 Run from the repository root with Python 3.11. The TorchMetrics check uses a local checkout. For JiWER, FLEURS and the Course, use curl or select **Run workflow** in [Check the portfolio](https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/actions/workflows/checks.yml). Those scripts download public inputs into `.work/contributions` and verify their SHA-256 digests. No account, model weights or audio downloads are required.
 
+## TorchEval weighted AUROC
+
+[Issue #224](https://github.com/meta-pytorch/torcheval/issues/224) · [Proposed fix #252](https://github.com/meta-pytorch/torcheval/pull/252) · [Comparison code](weighted_auroc.py) · [CPU workflow](../../.github/workflows/auroc.yml)
+
+I reproduced a device mismatch with predictions, labels and sample weights on an Apple GPU and a metric on the CPU. The original update moved the predictions and labels but left the weights on the GPU. The calculation then failed during the gather operation. [An earlier PR](https://github.com/meta-pytorch/torcheval/pull/239) suggested the same transfer. My patch focuses on BinaryAUROC and includes two regression tests.
+
+For a four-example check, the two negatives score 0.1 and 0.4 with weights 1 and 3. The equally weighted positives score 0.35 and 0.8. The first positive beats a quarter of the negative weight and the second beats all of it. Their average is **0.625**. Dropping the weights would give **0.75**.
+
+Run from the repository root with Git and Python 3.11. The [runner](auroc.sh) fetches the [proposed commit](https://github.com/RahmatullohToirov/torcheval/commit/bcf0849e5a919976f2d0e644eaf4ad1ceaf8fccb) and its [parent](https://github.com/meta-pytorch/torcheval/commit/81452287aee213f947675d300fc3e2083c966689) into separate worktrees under `.work/contributions`. The check verifies the three relevant source files by digest.
+
+```sh
+python3.11 -m venv .work/auroc-venv
+. .work/auroc-venv/bin/activate
+if [ "$(uname -s)" = Darwin ]; then
+    python -m pip install torch==2.8.0
+else
+    python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+fi
+python -m pip install numpy==2.3.5 scipy==1.16.3 scikit-learn==1.5.2 pyre-extensions==0.0.32
+sh studies/contributions/auroc.sh cpu
+```
+
+The CPU run checks state placement on PyTorch’s storage-free `meta` device. Only the original revision leaves the sample weights on the CPU. The numerical check runs separately with a CPU metric. On Apple silicon, use `sh studies/contributions/auroc.sh mps` to alternate GPU and CPU batches. The runner also accepts `cuda` with a CUDA-enabled PyTorch installation.
+
+I tested 20 seeds with explicit weights, implicit unit weights and a mixture of both. Each seed and weight mode contributes one single-task result and three results from a multi-task call, each evaluated through sequential updates and merged states. All **480 scores** matched scikit-learn and a direct comparison of positive-negative pairs in both the CPU and mixed MPS/CPU runs. Ties receive half credit. The two runs reuse the same examples. I have not tested CUDA.
+
 ## TorchMetrics reciprocal rank
 
 [Review on PR #3808](https://github.com/Lightning-AI/torchmetrics/pull/3808#discussion_r5074853672) · [Comparison on 1,152 rankings](https://github.com/RahmatullohToirov/uzbek-english-scholarship-retrieval/blob/e831b4b6267379e9fc3be70b3c0ac30b0d3ac858/experiments/torchmetrics.md) · [Timing and correctness check](tied_rank.py)

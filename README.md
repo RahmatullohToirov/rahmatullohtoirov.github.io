@@ -16,6 +16,8 @@ With two CPU processes, the course example counted three sequences twice. The va
 
 [Read the proposals and code reviews](https://rahmatullohtoirov.github.io/#contributions) · [Run the checks](studies/contributions)
 
+In [TorchEval #252](https://github.com/meta-pytorch/torcheval/pull/252), I proposed moving sample weights to the same device as predictions and labels. I checked [480 weighted and unweighted AUROC scores](studies/contributions#torcheval-weighted-auroc) on Apple silicon using both scikit-learn and a direct count of positive-negative pairs.
+
 For [TorchMetrics](studies/contributions#torchmetrics-reciprocal-rank), I checked how ties affect ranking metrics and tested a faster reciprocal rank calculation. The local experiment uses a pinned checkout. The [portfolio workflow](.github/workflows/checks.yml) also supports manual runs for the Hugging Face Course, Google FLEURS and JiWER checks.
 
 ## Selected findings

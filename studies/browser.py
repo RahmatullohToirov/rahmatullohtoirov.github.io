@@ -202,9 +202,13 @@ def check(browser, url, width):
     validate_page(page)
     assert at(".project").count() == 6
     assert at(".project .cover img").count() == 6
-    assert at("#contributions li").count() == 4
+    assert at("#contributions li").count() == 5
     evidence = at("#contributions a").evaluate_all("links=>links.map(a=>a.href)")
-    assert len(set(evidence)) == 7
+    assert len(set(evidence)) == 9
+    assert "https://github.com/meta-pytorch/torcheval/pull/252" in evidence
+    assert any(
+        url.endswith("/contributions#torcheval-weighted-auroc") for url in evidence
+    )
     assert any(url.endswith("/pull/3808#discussion_r5074853672") for url in evidence)
     assert any(url.endswith("/experiments/torchmetrics.md") for url in evidence)
     assert any(url.endswith("/pull/141#discussion_r5074533591") for url in evidence)
