@@ -208,6 +208,7 @@ def check(browser, url, width):
     assert any(url.endswith("/pull/3808#discussion_r5074853672") for url in evidence)
     assert any(url.endswith("/experiments/torchmetrics.md") for url in evidence)
     assert any(url.endswith("/pull/141#discussion_r5074533591") for url in evidence)
+    assert any(url.endswith("/pull/141#discussion_r5074604477") for url in evidence)
     assert all(url.startswith("https://") for url in evidence)
     assert at("#contributions li").evaluate_all(
         "rows=>rows.every(r=>r.scrollWidth<=r.clientWidth+1)"

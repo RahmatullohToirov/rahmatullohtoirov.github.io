@@ -33,6 +33,8 @@ python3.11 -S studies/contributions/word_boundary.py
 
 I tested one whole-word substitution from `tog'` to `togʻ` (U+02BB) on 345 distinct raw Uzbek prompts. The expected substitution changes four standalone words and leaves prefixes alone. The [base version](https://github.com/jitsi/jiwer/blob/2227002889f20f3fb19d523eeb322732cb67b431/src/jiwer/transforms.py) disagreed on ten prompts. [The contributor’s revision](https://github.com/loppyy100/jiwer/blob/e89a2e74450476f031d2e2ea111ed5d26db865cb/src/jiwer/transforms.py) handled the four standalone words but still changed six prefixes. The suggested right boundary resolved all six. The script also checks a trailing comma and the existing English contraction example.
 
+[The author updated the PR](https://github.com/jitsi/jiwer/pull/141#discussion_r5074604477) and added regression tests. I [verified the revision](https://github.com/jitsi/jiwer/pull/141#discussion_r5075165426) at [9d3d123](https://github.com/loppyy100/jiwer/commit/9d3d123e144ae45860b79352ae02f3c8d6d3c9ef). All four standalone substitutions worked, all six prefixes stayed intact and all 84 tests passed. The script above checks the revised implementation separately from my proposed patch.
+
 This narrow test uses whitespace-delimited words as its reference for the chosen term in this particular split. It cannot establish general Unicode segmentation accuracy.
 
 ## FLEURS retrieval negatives

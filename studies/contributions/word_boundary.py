@@ -1,4 +1,4 @@
-"""Run the three pinned SubstituteWords implementations against raw Uzbek prompts."""
+"""Run the four pinned SubstituteWords implementations against raw Uzbek prompts."""
 
 from sources import FLEURS, GITHUB, verified_text
 
@@ -11,7 +11,7 @@ REVISIONS = [
         10,
     ),
     (
-        "PR 141",
+        "Initial PR 141",
         "loppyy100",
         "e89a2e74450476f031d2e2ea111ed5d26db865cb",
         "b33f051b462c83fdda1df7b1c705a54ce3b38e91641fc645ba5933d88ab65ddc",
@@ -22,6 +22,13 @@ REVISIONS = [
         "RahmatullohToirov",
         "1fc7f859bfb40606487cccac48ffe287a0e4b8d3",
         "8999042b3dab3f49f42322649bf10facf2400b41084d9f7ee354448ee00db242",
+        0,
+    ),
+    (
+        "Revised PR 141",
+        "loppyy100",
+        "9d3d123e144ae45860b79352ae02f3c8d6d3c9ef",
+        "f94e00c33b4a26b59c3c110c3d7369283857e7dea120d778f1b20a0d702405f2",
         0,
     ),
 ]
