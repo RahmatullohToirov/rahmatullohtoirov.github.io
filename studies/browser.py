@@ -202,6 +202,14 @@ def check(browser, url, width):
     validate_page(page)
     assert at(".project").count() == 6
     assert at(".project .cover img").count() == 6
+    assert at("#contributions li").count() == 3
+    evidence = at("#contributions a").evaluate_all("links=>links.map(a=>a.href)")
+    assert len(set(evidence)) == 5
+    assert any(url.endswith("/pull/141#discussion_r5074533591") for url in evidence)
+    assert all(url.startswith("https://") for url in evidence)
+    assert at("#contributions li").evaluate_all(
+        "rows=>rows.every(r=>r.scrollWidth<=r.clientWidth+1)"
+    )
     assert at(".papers a[href$='.pdf']").count() == 4
     assert at(".shelf a[href*='/collections/']").count() == 3
     assert at("#dots i").count() == 900

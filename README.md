@@ -12,6 +12,12 @@ I study how search systems rank results, how language models reason and when AI 
 
 With two CPU processes, the course example counted three sequences twice. The validation loss changed when I reordered the same five inputs. I tested both evaluation loops over every permutation. The proposed change recovered the five-sequence reference within 0.00000024 on one and two processes. Run `python -S studies/loss/results.py` to check the [recorded measurements](docs/assets/loss) without installing packages.
 
+## Open-source contributions
+
+[Read the proposals and code review](https://rahmatullohtoirov.github.io/#contributions) · [Run the checks](studies/contributions)
+
+I tested masked-token loss in the Hugging Face Course, negative sampling in Google FLEURS and a word-boundary fix in JiWER. The checks use pinned public sources, small CPU models and speech metadata. They run locally or through a manual [portfolio workflow](.github/workflows/checks.yml).
+
 ## Selected findings
 
 [Read the six comparisons](https://rahmatullohtoirov.github.io/findings.html) · [Download the one-page PDF](docs/rahmatulloh-toirov-research.pdf)

@@ -1247,3 +1247,55 @@ thead {
     display: none;
   }
 }
+
+#contributions {
+  margin-top: 48px;
+  scroll-margin-top: 32px;
+}
+#contributions h3 {
+  font-size: clamp(25px, 2.45vw, 33px);
+}
+#contributions .row {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+#contributions ul {
+  margin: 21px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#contributions li {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr auto;
+  gap: 3vw;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+#contributions li:last-child {
+  padding-bottom: 0;
+}
+#contributions strong {
+  font-size: 18px;
+  font-weight: 620;
+}
+#contributions p {
+  color: var(--soft);
+  max-width: 40em;
+}
+#contributions .row a,
+#contributions li > a {
+  font-weight: 550;
+  font-size: 16px;
+  color: var(--link);
+}
+#contributions a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 850px) {
+  #contributions li {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
