@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When five examples count as eight · Rahmatulloh Toirov</title>
+    <meta
+      name="description"
+      content="Why does validation loss depend on the order of five sequences? Explore all 120 orders and a proposed fix for the Hugging Face Course."
+    />
+    <link rel="canonical" href="https://rahmatullohtoirov.github.io/loss.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="When five examples count as eight" />
+    <meta
+      property="og:description"
+      content="A reproducible test of a proposed change to the Hugging Face Course. Explore the same five sequences in all 120 orders."
+    />
+    <meta property="og:image" content="https://rahmatullohtoirov.github.io/assets/loss.png" />
+    <meta
+      property="og:image:alt"
+      content="When five examples count as eight, a two-process run with three repeated sequences."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="assets/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/main.css" />
+    <link rel="stylesheet" href="assets/loss.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/loss/data.js" defer></script>
+    <script src="assets/loss.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="index.html#main" class="brand" aria-label="Rahmatulloh Toirov home"
+          ><img alt="" src="assets/mark.svg" width="49" height="49"
+        /></a>
+        <nav aria-label="Main">
+          <a href="index.html#work">Research</a>
+          <a href="index.html#engineering" class="nav-builds">Engineering</a>
+          <a href="index.html#notes">Notes</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme" aria-label="Switch theme" hidden>
+          <svg
+            width="20"
+            height="20"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              class="moon"
+              d="M20.8 14.15A9.05 9.05 0 0 1 9.85 3.2a9.05 9.05 0 1 0 10.95 10.95Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap loss">
+      <article>
+        <div class="loss-intro">
+          <p class="label">Rahmatulloh Toirov <span>/</span> Hugging Face Course</p>
+          <h1>When five examples count as <span>eight.</span></h1>
+          <p>I kept the model and the five sequences fixed. Changing their order changed the
+            validation loss in a Chapter 7 example. Here’s what happened when I tested
+            <a href="https://github.com/huggingface/course/pull/1420">my proposed fix</a>
+            on every possible order.</p>
+        </div>
+        <figure class="experiment" aria-label="Two CPU processes, two sequences per process at each step">
+          <div class="experiment-grid">
+            <div>
+              <div class="batch-title">
+                <h2>What the model sees</h2>
+                <span class="repeat-key">Repeated</span>
+              </div>
+              <div class="slots" aria-hidden="true">
+                <span></span><span>Process 1</span><span>Process 2</span>
+                <span>Step 1</span>
+                <div><b>A</b><span>3.4720</span></div>
+                <div><b>B</b><span>3.4586</span></div>
+                <div><b>C</b><span>3.4767</span></div>
+                <div><b>D</b><span>3.4865</span></div>
+                <span>Step 2</span>
+                <div><b>E</b><span>3.2810</span></div>
+                <div class="again"><b>A</b><span>3.4720</span></div>
+                <div class="again"><b>B</b><span>3.4586</span></div>
+                <div class="again"><b>C</b><span>3.4767</span></div>
+              </div>
+              <p id="repeat-text">A, B and C repeat to fill the last batch. Each tile shows one sequence and its loss.</p>
+            </div>
+            <div class="scores" aria-live="polite" aria-atomic="true">
+              <h2>Validation loss</h2>
+              <dl>
+                <div><dt>Original · 8 entries</dt><dd id="original">3.447753</dd></div>
+                <div><dt>Proposed · 5 entries</dt><dd id="proposed">3.434951</dd></div>
+                <div><dt>Reference · 5 entries</dt><dd>3.434951</dd></div>
+              </dl>
+              <p id="effect">In order ABCDE, the original is 0.012802 above the reference.</p>
+            </div>
+          </div>
+          <figcaption id="order-controls" hidden>
+            <div class="slide">
+              <label for="permutation">Order <span id="which">1</span> / 120</label>
+              <input type="range" id="permutation" min="1" max="120" step="1" value="1" />
+              <span id="letters" aria-hidden="true">ABCDE</span>
+            </div>
+            <div class="presets" role="group" aria-label="Choose an order by original loss">
+              <button type="button" id="lowest">Lowest loss</button>
+              <button type="button" id="highest">Highest loss</button>
+              <button type="button" id="first">Reset</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="loss-links">
+          <a href="https://github.com/huggingface/course/pull/1420/files">Review the patch ↗</a>
+          <a href="https://github.com/RahmatullohToirov/rahmatullohtoirov.github.io/tree/main/studies/loss">Run the experiment ↗</a>
+          <a href="assets/loss/cpu-2.csv" download>120 orders (CSV) ↓</a>
+        </div>
+        <div class="explanation">
+          <section>
+            <h2>Why order mattered</h2>
+            <div>
+              <p>Each CPU process takes two sequences per step. Four fit in the first step.
+                That leaves one for the second. With the default
+                <a href="https://huggingface.co/docs/accelerate/en/package_reference/torch_wrappers#accelerate.data_loader.BatchSamplerShard">even batches</a>,
+                Accelerate fills the three empty places with examples from the start.</p>
+              <p>The course loop gathered one mean per batch. By then it was too late to
+                separate a repeated sequence from a new one. In order ABCDE, the first three
+                sequences each get twice the weight of D or E.</p>
+              <p>In <a href="https://github.com/huggingface/course/pull/1420">PR #1420</a>
+                I proposed keeping one loss per sequence until
+                <a href="https://huggingface.co/docs/accelerate/en/package_reference/accelerator#accelerate.Accelerator.gather_for_metrics"><code>gather_for_metrics</code></a>
+                can remove the extra entries. The model still processes eight. Only five count toward the mean.</p>
+            </div>
+          </section>
+          <section>
+            <h2>The average hid the error</h2>
+            <div>
+              <p>I made E a sequence of zeros. It had the lowest loss. In the <strong>72 orders</strong>
+                where E repeated, the original result fell below the reference. In the other
+                <strong>48</strong>, it rose above it. The original scores ranged from
+                <strong>3.423288 to 3.451242</strong>.</p>
+              <p>Every sequence repeats equally often across all 120 orders. Average those
+                scores and the errors cancel out. Both the average and the reference round to
+                3.434951, even though every individual order was off.</p>
+              <p>On one process, the original loop failed earlier. It tried to concatenate scalar
+                tensors. My proposed change produced a loss within 0.00000024 of the reference
+                for all 120 orders on both one and two processes.</p>
+            </div>
+          </section>
+          <section>
+            <h2>What this test covers</h2>
+            <div>
+              <p>I used one randomly initialized GPT-2 layer and five synthetic sequences.
+                The reference is one forward pass over all five, with no repeats. I used the same
+                CPU setup for both course loops and kept the weights fixed. This measures how
+                the example aggregates loss. It says nothing about language model quality.</p>
+              <p>Each 128-token sequence has 127 prediction targets. That makes the mean of
+                sequence losses equal to the mean over tokens. For unequal target counts, sum the
+                valid token losses and divide by the number of valid targets after removing repeats.</p>
+              <p class="extra-data">Check the arithmetic with the <a href="assets/loss/sequences.csv" download>individual losses</a>
+                or inspect the <a href="assets/loss/cpu-1.csv" download>single-process results</a>.
+                Both files are CSV.</p>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="wrap" id="contact">
+      <div>
+        <p class="label">Contact</p>
+        <h2>Get in touch</h2>
+        <p>
+          If you try an experiment or spot a result you can’t reproduce, I’d like to hear from you.
+        </p>
+      </div>
+      <div class="linkset">
+        <a href="https://www.linkedin.com/in/rahmatullohtoirov">LinkedIn ↗</a
+        ><a href="https://github.com/RahmatullohToirov">GitHub ↗</a
+        ><a href="https://huggingface.co/RahmatullohToirov">Hugging Face ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

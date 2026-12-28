@@ -1,4 +1,4 @@
-"""Check all three pages, including motion preferences, layout, navigation and scoring."""
+"""Check the portfolio, including motion preferences, layout, navigation and scoring."""
 
 import argparse
 import csv
@@ -132,6 +132,61 @@ def check_findings(page, width):
     at(".project").first.wait_for()
 
 
+def check_loss(page, width):
+    at = page.locator
+    follow(at(".try-loss"), "loss.html")
+    validate_page(page)
+    assert at("#original").inner_text() == "3.447753"
+    assert at(".again b").all_text_contents() == list("ABC")
+    at("#lowest").click()
+    assert at("#original").inner_text() == "3.423288"
+    assert "below" in at("#effect").inner_text()
+    assert page.url.endswith("#EBADC")
+    page.reload(timeout=45000)
+    assert at("#letters").inner_text() == "EBADC"
+    at("#highest").click()
+    assert at("#original").inner_text() == "3.451242"
+    assert at("#proposed").inner_text() == "3.434951"
+    assert "above" in at("#effect").inner_text()
+    at("#permutation").press("End")
+    assert at("#letters").inner_text() == "EDCBA"
+    at("#permutation").press("ArrowLeft")
+    assert at("#which").inner_text() == "119"
+    if width in (320, 1380):
+        observed = at("#permutation").evaluate("""slider => {
+          const output = [];
+          for (let i = 1; i <= 120; i++) {
+            slider.value = i;
+            slider.dispatchEvent(new Event("input"));
+            output.push([
+              Array.from(document.querySelectorAll(".slots b"), t => t.textContent).join(""),
+              document.getElementById("original").textContent,
+              document.getElementById("proposed").textContent
+            ]);
+          }
+          return output;
+        }""")
+        with (DOCS / "assets/loss/cpu-2.csv").open() as f:
+            for row, displayed in zip(csv.DictReader(f), observed, strict=True):
+                assert displayed == [
+                    row["observed"],
+                    f"{float(row['original']):.6f}",
+                    f"{float(row['proposed']):.6f}",
+                ]
+    at("#first").click()
+    assert at("#which").inner_text() == "1"
+    if width == 1380:
+        for link in at(".loss a[download]").all():
+            with page.expect_download() as download:
+                link.click()
+            assert (
+                download.value.path().read_bytes()
+                == (DOCS / link.get_attribute("href")).read_bytes()
+            )
+    follow(at(".brand"), "index.html#main")
+    validate_page(page)
+
+
 def check(browser, url, width):
     page = browser.new_page(
         viewport={"width": width, "height": 815}, reduced_motion="reduce"
@@ -166,6 +221,7 @@ def check(browser, url, width):
     at("[data-view=grid]").click()
     assert at(".project .cover:visible").count() == 6
 
+    check_loss(page, width)
     check_findings(page, width)
     at("#all").click()
     assert at("#total").inner_text() == "601"
@@ -202,6 +258,12 @@ def static_page(browser, url):
     assert page.locator(".still").evaluate("img=>img.naturalWidth > 0")
     assert page.locator("#animate").is_hidden()
     assert page.locator(".project h3 a:visible").count() == 6
+    follow(page.locator(".try-loss"), "loss.html")
+    assert page.locator("#order-controls").is_hidden()
+    assert page.locator("#original").inner_text() == "3.447753"
+    assert page.locator(".again b").all_text_contents() == list("ABC")
+    assert page.locator("a[download]").count() == 3
+    follow(page.locator(".brand"), "index.html#main")
     follow(page.locator(".brief-links a").first, "findings.html")
     assert page.locator(".filters").is_hidden()
     assert page.locator(".threshold-table tbody tr").count() == 4
@@ -213,8 +275,25 @@ def static_page(browser, url):
     print("Passed without JavaScript")
 
 
+def loss_card(page, destination):
+    """Show the measured first order and both loss calculations on the share card."""
+    page.goto((DOCS / "loss.html").as_uri())
+    page.evaluate("document.fonts.ready")
+    page.add_style_tag(
+        content="""
+        header, .loss-links, #order-controls, .explanation, footer {display:none}
+        .loss {padding-top:43px}
+        .loss-intro p:last-child {margin:19px 0 26px}
+        .experiment {--gap:30px}
+    """
+    )
+    box = page.locator(".experiment").bounding_box()
+    assert 552 <= box["y"] + box["height"] <= 610
+    page.screenshot(path=destination)
+
+
 def capture(browser):
-    """Render the local static fallback and both social cards from the source pages."""
+    """Render the local static fallback and the social cards from the source pages."""
     page = browser.new_page(
         viewport={"width": 1200, "height": 630}, reduced_motion="reduce"
     )
@@ -234,6 +313,7 @@ def capture(browser):
     page.evaluate("document.fonts.ready")
     page.locator(".note .hero").evaluate("section=>section.scrollIntoView()")
     page.screenshot(path=assets / "study.png")
+    loss_card(page, assets / "loss.png")
     page.close()
 
 

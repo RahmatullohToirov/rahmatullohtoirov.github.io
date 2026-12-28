@@ -5,3 +5,5 @@
 docs/assets/ranks.js linguist-generated=true
 docs/assets/ranks.csv linguist-generated=true
 *.pdf binary
+docs/assets/loss/data.js linguist-generated=true
+docs/assets/loss/*.csv linguist-generated=true

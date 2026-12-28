@@ -1,0 +1,312 @@
+.loss {
+  max-width: 1096px;
+  padding: clamp(32px, 4.4vw, 65px) 0 60px;
+}
+.loss-intro .label {
+  color: var(--ink);
+}
+.loss-intro .label span {
+  margin: 0 6px;
+  color: var(--link);
+}
+.loss h1 {
+  font-size: clamp(44px, 5.35vw, 67px);
+  line-height: 1.04;
+  margin-top: 14px;
+}
+.loss h1 span {
+  color: var(--link);
+}
+.loss-intro p:last-child {
+  font-size: clamp(18px, 1.7vw, 21px);
+  max-width: 46em;
+  margin: 20px 0 32px;
+  color: var(--soft);
+}
+.experiment {
+  --gap: clamp(21px, 3vw, 42px);
+  --stripe: repeating-linear-gradient(125deg, transparent 0 5px,
+    color-mix(in srgb, var(--accent) 15%, transparent) 5px 7px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: var(--gap);
+  background: var(--layer);
+}
+.experiment-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: var(--gap);
+}
+.experiment h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.04em;
+}
+.experiment p {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 17px;
+  max-width: 32em;
+}
+.batch-title,
+.repeat-key,
+.scores dl > div,
+#order-controls,
+.slide,
+.presets,
+.loss-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.repeat-key {
+  color: var(--soft);
+  gap: 7px;
+  font-size: 14px;
+}
+.repeat-key::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  background: var(--stripe) var(--paper);
+}
+.slots {
+  margin-top: 20px;
+  text-align: center;
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 7px;
+  font: 13px/1.5 var(--mono);
+  color: var(--soft);
+  letter-spacing: -0.03em;
+}
+.slots > span:nth-child(2),
+.slots > span:nth-child(3) {
+  grid-column: span 2;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+.slots > span:nth-child(3),
+.slots div:nth-child(7),
+.slots div:nth-child(12) {
+  margin-left: 9px;
+}
+.slots div {
+  background: var(--paper);
+  padding: 9px 1px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.slots b {
+  display: block;
+  font: 590 26px/1.25 var(--display);
+  color: var(--ink);
+}
+.slots .again {
+  background: var(--stripe) var(--paper);
+  border-color: var(--accent);
+  color: var(--link);
+}
+.again b,
+#original {
+  color: var(--link);
+}
+.scores {
+  border-left: 1px solid var(--line);
+  padding-left: var(--gap);
+}
+.scores dl {
+  margin: 14px 0 0;
+  font-size: 16px;
+}
+.scores dl > div {
+  min-height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.scores dd {
+  font: 400 clamp(20px, 2.2vw, 29px)/1.3 var(--mono);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+#order-controls {
+  border-top: 1px solid var(--line);
+  gap: var(--gap);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.slide {
+  font: 14px var(--mono);
+  gap: 18px;
+  flex: 1;
+  white-space: nowrap;
+}
+#permutation {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--link);
+  height: 34px;
+  cursor: pointer;
+  margin: 0;
+}
+#letters {
+  letter-spacing: 0.14em;
+}
+.presets {
+  gap: 7px;
+}
+.presets button {
+  padding: 10px 16px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 30px;
+}
+.presets button:hover,
+.presets button:active {
+  border-color: var(--ink);
+}
+.loss-links {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 11px 26px;
+  margin: 22px 0 52px;
+  font-weight: 550;
+  font-size: 16px;
+}
+.explanation section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 38px;
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+.explanation h2 {
+  font-size: clamp(29px, 2.7vw, 37px);
+}
+.explanation p {
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.6;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+.explanation p + p {
+  margin-top: 1em;
+}
+.explanation code {
+  font: 0.88em var(--mono);
+  overflow-wrap: anywhere;
+}
+.explanation .extra-data {
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (max-width: 1000px) {
+  .experiment-grid {
+    grid-template-columns: 1.16fr 1fr;
+  }
+  .scores dl {
+    font-size: 15px;
+  }
+  #order-controls {
+    gap: 20px;
+  }
+  .slide {
+    gap: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .experiment-grid,
+  .explanation section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .experiment p {
+    max-width: none;
+  }
+  .scores {
+    padding: 23px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .scores dl > div {
+    min-height: 44px;
+  }
+  .scores dd {
+    font-size: 22px;
+  }
+  #order-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 13px;
+  }
+  .presets {
+    justify-content: flex-start;
+  }
+  .slide {
+    flex: auto;
+  }
+}
+@media (max-width: 550px) {
+  .experiment {
+    --gap: 13px;
+    margin: 0;
+  }
+  .batch-title h2 {
+    font-size: clamp(16px, 5vw, 18px);
+  }
+  .repeat-key {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .slots {
+    font-size: clamp(10px, 2.8vw, 13px);
+    gap: 4px;
+  }
+  .slots div:nth-child(7),
+  .slots div:nth-child(12) {
+    margin-left: 2px;
+  }
+  .presets button {
+    padding: 8px 4px;
+    flex: 1 0 auto;
+    font-size: 13px;
+  }
+  .slide {
+    font-size: 12px;
+  }
+  .loss-links {
+    margin-bottom: 30px;
+    font-size: 15px;
+  }
+  .scores dl {
+    font-size: 14px;
+  }
+  .scores dd {
+    font-size: 19px;
+  }
+  .explanation section {
+    padding: 29px 0;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .loss-intro .label {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .loss-intro .label span {
+    margin: 0 2px;
+  }
+  .scores dd {
+    font-size: 17px;
+  }
+  .slide {
+    font-size: 11px;
+    gap: 6px;
+  }
+}

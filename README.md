@@ -2,9 +2,15 @@
 
 [Research portfolio](https://rahmatullohtoirov.github.io/) · [Interactive research note](https://rahmatullohtoirov.github.io/marks.html) · [Hugging Face](https://huggingface.co/RahmatullohToirov)
 
-I study how search systems rank results, how language models reason and when AI agents make mistakes. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. All three pages work offline. The charts, icons, tables and fonts are bundled.
+I study how search systems rank results, how language models reason and when AI agents make mistakes. Open [the homepage](docs/index.html) locally to explore six projects in the illustrated grid or switch to a compact list. All four pages work offline. The charts, icons, tables and fonts are bundled.
 
 [![Rahmatulloh Toirov. A trefoil knot built from Uzbek Latin and Cyrillic letters.](docs/assets/preview.png)](https://rahmatullohtoirov.github.io/)
+
+## When five examples count as eight
+
+[Try all 120 orders](https://rahmatullohtoirov.github.io/loss.html) · [Reproduce on CPU](studies/loss) · [Proposed fix in Hugging Face Course #1420](https://github.com/huggingface/course/pull/1420)
+
+With two CPU processes, the course example counted three sequences twice. The validation loss changed when I reordered the same five inputs. I tested both evaluation loops over every permutation. The proposed change recovered the five-sequence reference within 0.00000024 on one and two processes. Run `python -S studies/loss/results.py` to check the [recorded measurements](docs/assets/loss) without installing packages.
 
 ## Selected findings
 
@@ -65,7 +71,7 @@ python -S -m unittest discover -s studies
 python -S studies/ranks.py
 ```
 
-To work offline, pass `--source` with a local copy of [the records directory](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records). Add `--write` to regenerate the published CSV and chart data. The score check requires no model downloads. For the optional browser checks, install Playwright 1.50.0 and Chromium, then run `python studies/browser.py`. Use `--capture` to rebuild the no-script artwork and both social previews.
+To work offline, pass `--source` with a local copy of [the records directory](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls/records). Add `--write` to regenerate the published CSV and chart data. The score check requires no model downloads. For the optional browser checks, install Playwright 1.50.0 and Chromium, then run `python studies/browser.py`. Use `--capture` to rebuild the no-script artwork and the social previews.
 
 ## Limits and credits
 
@@ -73,6 +79,6 @@ The 900 questions reuse passages, and the mark omissions were simulated. The sou
 
 The study builds on [Belebele](https://aclanthology.org/2024.acl-long.44/) by Bandarkar et al. (2024), [multilingual E5 small](https://huggingface.co/intfloat/multilingual-e5-small) and [paraphrase multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). This repository redistributes derived ranks only. The [source study](https://huggingface.co/RahmatullohToirov/uzbek-apostrophe-restorer/tree/14590729190f5be2e4c6948b79104ed1012df898/studies/belebele/controls) documents the original transforms and encoder revisions.
 
-Code is available under [MIT](LICENSE). The note and derived results are © 2026 Rahmatulloh Toirov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [DM Sans](docs/assets/dm-sans-OFL.txt) and [IBM Plex Mono](docs/assets/ibm-plex-mono-OFL.txt) retain their respective licenses.
+Code is available under [MIT](LICENSE). The notes and derived results are © 2026 Rahmatulloh Toirov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [DM Sans](docs/assets/dm-sans-OFL.txt) and [IBM Plex Mono](docs/assets/ibm-plex-mono-OFL.txt) retain their respective licenses.
 
 The GitHub, LinkedIn and Hugging Face logos come from [SVGL](https://svgl.app/). The respective brands retain their rights to the marks.

@@ -1192,3 +1192,58 @@ thead {
     font-size: 14px;
   }
 }
+
+/* Engineering work links to the implementation and the working example. */
+.builds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.builds article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: clamp(30px, 4vw, 60px);
+}
+.builds article + article {
+  padding: 0 0 0 clamp(30px, 4vw, 60px);
+  border-left: 1px solid var(--line);
+}
+.builds .label {
+  color: var(--link);
+}
+.builds h3 {
+  font-size: clamp(25px, 2.45vw, 33px);
+  margin: 15px 0;
+}
+.builds p:not(.label) {
+  color: var(--soft);
+  max-width: 31em;
+  margin-bottom: 21px;
+}
+.builds article > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-weight: 550;
+  font-size: 16px;
+  margin-top: auto;
+}
+@media (max-width: 780px) {
+  .builds {
+    grid-template-columns: 1fr;
+  }
+  .builds article {
+    padding: 0;
+  }
+  .builds article + article {
+    margin-top: 28px;
+    padding: 28px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 520px) {
+  .nav-builds {
+    display: none;
+  }
+}
